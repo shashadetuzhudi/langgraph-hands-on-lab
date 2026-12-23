@@ -1,0 +1,35 @@
+== run M1 / exp4_mermaid.py (2026-12-23 14:55:08) ==
+== Mermaid 文本 ==
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	normalize_cities(normalize_cities)
+	fetch_weather(fetch_weather)
+	judge_running(judge_running)
+	outdoor_advice(outdoor_advice)
+	indoor_advice(indoor_advice)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> normalize_cities;
+	fetch_weather --> judge_running;
+	judge_running -.-> indoor_advice;
+	judge_running -.-> outdoor_advice;
+	normalize_cities --> fetch_weather;
+	indoor_advice --> __end__;
+	outdoor_advice --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+
+== 结构核对 ==
+业务节点: ['fetch_weather', 'indoor_advice', 'judge_running', 'normalize_cities', 'outdoor_advice']
+节点数: 5 （预期 5 个）
+边的数量: 7 （预期 7 条：START 1 条 + 顺序 2 条 + 条件分支 2 条 + 分支到 END 2 条）
+节点集合与设计一致: ✅
+已写入: <PROJECT_ROOT>\M1_纯函数图\output\pipeline_graph.mmd
+已写入: <PROJECT_ROOT>\M1_纯函数图\output\pipeline_graph.md
+== exit code 0 ==

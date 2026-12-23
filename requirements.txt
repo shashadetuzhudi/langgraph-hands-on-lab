@@ -1,0 +1,16 @@
+# 公共环境（.venv）的依赖声明 —— 按章节推进，装了什么就写进来
+# 精确解析结果见 requirements-lock.txt（pip freeze 快照）
+
+# ---- M0 主线核心 ----
+langgraph==1.3.6
+langchain==1.7.1
+langchain-openai==1.8.11
+# M2 真实天气工具（和风天气只读 HTTP API）直接使用；环境里已随传递依赖安装
+requests==2.34.2
+# 传递依赖里的关键版本（由 pip 自动解析，这里仅备注，便于对照）
+# langchain-core==1.9.6
+# langgraph-checkpoint==4.4.2
+# langgraph-prebuilt==1.2.0
+# langsmith==0.18.2
+# openai==3.76.1
+# pydantic==2.14.4

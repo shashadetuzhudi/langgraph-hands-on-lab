@@ -1,0 +1,32 @@
+== run M1 / test_pipeline.py (2026-12-23 14:55:27) ==
+test_each_node_returns_only_its_own_fields (__main__.NodeContractTests.test_each_node_returns_only_its_own_fields) ... ok
+test_single_node_can_be_rerun_alone_without_graph (__main__.NodeContractTests.test_single_node_can_be_rerun_alone_without_graph) ... ok
+test_alias_trim_dedupe_and_bad_items (__main__.NormalizeTests.test_alias_trim_dedupe_and_bad_items) ... ok
+test_empty_city_list (__main__.NormalizeTests.test_empty_city_list) ... ok
+test_alias_mapping_through_graph (__main__.PipelineGraphTests.test_alias_mapping_through_graph) ... ok
+test_all_bad_aqi_goes_indoor (__main__.PipelineGraphTests.test_all_bad_aqi_goes_indoor) ... ok
+test_all_missing_goes_indoor_with_errors (__main__.PipelineGraphTests.test_all_missing_goes_indoor_with_errors) ... ok
+test_empty_cities_goes_indoor (__main__.PipelineGraphTests.test_empty_cities_goes_indoor) ... ok
+test_errors_reducer_accumulates_across_nodes (__main__.PipelineGraphTests.test_errors_reducer_accumulates_across_nodes) ... ok
+test_one_good_one_bad_still_outdoor_for_good_city (__main__.PipelineGraphTests.test_one_good_one_bad_still_outdoor_for_good_city) ... ok
+test_only_one_advice_branch_runs (__main__.PipelineGraphTests.test_only_one_advice_branch_runs) ... ok
+test_outdoor_normal (__main__.PipelineGraphTests.test_outdoor_normal) ... ok
+test_partial_missing_keeps_outdoor_but_records_error (__main__.PipelineGraphTests.test_partial_missing_keeps_outdoor_but_records_error) ... ok
+test_result_does_not_contain_raw_weather_source_mutated (__main__.PipelineGraphTests.test_result_does_not_contain_raw_weather_source_mutated) ... ok
+test_all_unsuitable_go_indoor (__main__.RouteTests.test_all_unsuitable_go_indoor) ... ok
+test_any_suitable_goes_outdoor (__main__.RouteTests.test_any_suitable_goes_outdoor) ... ok
+test_empty_or_missing_judgments_go_indoor (__main__.RouteTests.test_empty_or_missing_judgments_go_indoor) ... ok
+test_route_is_pure (__main__.RouteTests.test_route_is_pure) ... ok
+test_bad_air_quality (__main__.RuleTests.test_bad_air_quality) ... ok
+test_bad_condition (__main__.RuleTests.test_bad_condition) ... ok
+test_boundary_values_are_inclusive_and_suitable (__main__.RuleTests.test_boundary_values_are_inclusive_and_suitable) ... ok
+test_good_weather_suitable (__main__.RuleTests.test_good_weather_suitable) ... ok
+test_multiple_failures_are_all_listed (__main__.RuleTests.test_multiple_failures_are_all_listed) ... ok
+test_temperature_too_low_or_too_high (__main__.RuleTests.test_temperature_too_low_or_too_high) ... ok
+test_wind_too_strong (__main__.RuleTests.test_wind_too_strong) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.018s
+
+OK
+== exit code 0 ==

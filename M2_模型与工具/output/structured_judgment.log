@@ -1,0 +1,48 @@
+== run M2 / structured_judgment.py (2026-12-23 17:03:14) ==
+城市: 北京
+
+== 1. 工具提供的真实事实 ==
+{
+  "city": "北京",
+  "weather": {
+    "city": "北京",
+    "condition": "晴",
+    "temp_c": 4,
+    "feels_like_c": 1,
+    "humidity_pct": 33,
+    "wind_dir": "西南风",
+    "wind_scale": "2",
+    "wind_speed_kmh": 11,
+    "precip_mm": 0,
+    "observed_at": "2026-12-23T16:48+08:00",
+    "source": "QWeather /v7/weather/now"
+  },
+  "air_quality": {
+    "city": "北京",
+    "aqi": 29,
+    "category": "优",
+    "primary_pollutant": null,
+    "index_code": "cn-mee",
+    "index_name": "AQI (CN)",
+    "source": "QWeather /airquality/v1/current"
+  }
+}
+
+== 2. 模型的结构化判断（Pydantic 对象） ==
+{
+  "suitable": "conditional",
+  "temperature_c": 4.0,
+  "aqi": 29,
+  "reasons": [
+    "实测气温 4℃，低于 8℃，触发 conditional",
+    "AQI 29（优）、降水 0mm、天气晴，均未触发 no 或其他 conditional 条件"
+  ],
+  "advice": "可以跑，但需分层保暖并戴手套帽子，先充分热身、缩短时长，跑后及时换掉汗湿衣物。"
+}
+
+== 3. 代码独立算出的规则档位 ==
+expected = conditional
+
+== 4. 代码校验结果 ==
+✅ 通过：事实引用一致、档位符合规则、reasons/advice 非空
+== exit code 0 ==

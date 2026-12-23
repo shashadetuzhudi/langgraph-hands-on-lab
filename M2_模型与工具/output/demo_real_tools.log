@@ -1,0 +1,94 @@
+== run M2 / demo_real_tools.py (2026-12-23 17:02:54) ==
+已注册真实工具（模型只看到这些 Schema）:
+  - get_weather_now: 参数 ['city']
+  - get_weather_forecast: 参数 ['city', 'days']
+  - get_air_quality: 参数 ['city']
+
+== get_weather_now('北京') ==
+{
+  "ok": true,
+  "data": {
+    "city": "北京",
+    "condition": "晴",
+    "temp_c": 4,
+    "feels_like_c": 1,
+    "humidity_pct": 33,
+    "wind_dir": "西南风",
+    "wind_scale": "2",
+    "wind_speed_kmh": 11,
+    "precip_mm": 0,
+    "observed_at": "2026-12-23T16:48+08:00",
+    "source": "QWeather /v7/weather/now"
+  }
+}
+
+== get_weather_forecast('广州', days=3) ==
+{
+  "ok": true,
+  "data": {
+    "city": "广州",
+    "days": 3,
+    "forecast": [
+      {
+        "date": "2026-12-23",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 12,
+        "temp_max_c": 22,
+        "precip_mm": 0.6,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      {
+        "date": "2026-12-24",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 14,
+        "temp_max_c": 19,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      {
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 9,
+        "temp_max_c": 13,
+        "precip_mm": 0.7,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      }
+    ]
+  }
+}
+
+== get_air_quality('上海') ==
+{
+  "ok": true,
+  "data": {
+    "city": "上海",
+    "aqi": 121,
+    "category": "轻度污染",
+    "primary_pollutant": "PM 2.5",
+    "index_code": "cn-mee",
+    "index_name": "AQI (CN)",
+    "source": "QWeather /airquality/v1/current"
+  }
+}
+
+== 错误演示：get_weather_forecast('北京', days=5) ==
+{
+  "ok": false,
+  "error": "days 仅支持整数 3 或 7"
+}
+
+== 错误演示：get_weather_now('') ==
+{
+  "ok": false,
+  "error": "请提供城市名"
+}
+== exit code 0 ==

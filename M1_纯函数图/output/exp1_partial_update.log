@@ -1,0 +1,14 @@
+== run M1 / exp1_partial_update.py (2026-12-23 14:54:13) ==
+初始输入 initial: {'topic': '晨跑', 'count': 1, 'notes': ['初始记录']}
+  [节点 bump_count 收到完整 state]  {'topic': '晨跑', 'count': 1, 'notes': ['初始记录']}
+  [节点 bump_count 返回部分更新]   {'count': 2}
+最终结果 result : {'topic': '晨跑', 'count': 2, 'notes': ['初始记录']}
+
+检查：
+  ✅ count 被节点改成 2
+  ✅ 没写的 topic 原样保留
+  ✅ 没写的 notes 原样保留
+
+结论：节点入参是完整 State，返回值只需写它要改的字段；
+     框架把部分更新合并进旧 State，未提及的字段不会被清空。
+== exit code 0 ==

@@ -1,0 +1,26 @@
+== run M0 / smoke_chat.py (2026-12-23 11:17:56) ==
+== 配置（key 已脱敏） ==
+base_url = https://<YOUR_LLM_BASE_URL>
+model    = qwen4-max
+api_key  = <REDACTED>
+timeout  = 120.0s
+
+== 请求 1：ChatOpenAI.invoke ==
+回复类型: AIMessage   耗时: 9.02s
+回复内容:
+  LangGraph 是用图结构编排有状态、多步 LLM 智能体流程的框架。
+
+== 用量与元数据 ==
+usage_metadata: {'input_tokens': 41, 'output_tokens': 699, 'total_tokens': 740, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 676}}
+response_metadata 键: ['finish_reason', 'id', 'logprobs', 'model_name', 'model_provider', 'normalized_finish_reason', 'system_fingerprint', 'token_usage']
+model_name: qwen4-max | finish_reason: stop
+token_usage(原始): {'completion_tokens': 699, 'prompt_tokens': 41, 'total_tokens': 740, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 676, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': 41}}
+
+== 请求 2：init_chat_model("openai:...") ==
+回复: '收到'   耗时: 1.21s
+构造出的类型: ChatOpenAI
+
+== 结论 ==
+模型可调通: 是
+usage_metadata 有值: 是
+== exit code 0 ==

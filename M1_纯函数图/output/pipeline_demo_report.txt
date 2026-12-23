@@ -1,0 +1,92 @@
+==============================================================================
+A. 北京单城 → 天气各项达标，走户外分支
+输入: request='北京今天适合晨跑吗？'  cities=['北京']
+节点执行轨迹（每个节点返回的字段名）:
+  normalize_cities -> [cities, errors]
+  fetch_weather -> [errors, weather_by_city]
+  judge_running -> [errors, judgments]
+  outdoor_advice -> [advice_kind, summary]
+advice_kind : outdoor
+errors      : []
+summary:
+  【跑步建议】可以安排户外跑步（至少一个候选城市适合）
+  原始请求：北京今天适合晨跑吗？
+  候选城市（规范化后）：北京
+  逐城判断：
+  - 北京：晴，22℃，AQI 45，风速 9 km/h → 适合户外（晴、22℃、AQI 45、风速 9 km/h，均在设定阈值内）
+  可选户外城市：北京。其余城市请参考上面的原因。
+
+==============================================================================
+B. 北京 + 成都 → 一城适合一城不适合，至少一城适合 → 仍走户外分支
+输入: request='这两个城市今天适合户外跑步吗？'  cities=['北京', '成都']
+节点执行轨迹（每个节点返回的字段名）:
+  normalize_cities -> [cities, errors]
+  fetch_weather -> [errors, weather_by_city]
+  judge_running -> [errors, judgments]
+  outdoor_advice -> [advice_kind, summary]
+advice_kind : outdoor
+errors      : []
+summary:
+  【跑步建议】可以安排户外跑步（至少一个候选城市适合）
+  原始请求：这两个城市今天适合户外跑步吗？
+  候选城市（规范化后）：北京、成都
+  逐城判断：
+  - 北京：晴，22℃，AQI 45，风速 9 km/h → 适合户外（晴、22℃、AQI 45、风速 9 km/h，均在设定阈值内）
+  - 成都：阴，21℃，AQI 165，风速 4 km/h → 不建议户外（AQI 165 超过 100，空气质量不佳）
+  可选户外城市：北京。其余城市请参考上面的原因。
+
+==============================================================================
+C. 成都 + 石家庄 → 两城 AQI 都超标 → 走室内分支
+输入: request='这两个城市今天适合户外跑步吗？'  cities=['成都', '石家庄']
+节点执行轨迹（每个节点返回的字段名）:
+  normalize_cities -> [cities, errors]
+  fetch_weather -> [errors, weather_by_city]
+  judge_running -> [errors, judgments]
+  indoor_advice -> [advice_kind, summary]
+advice_kind : indoor
+errors      : []
+summary:
+  【跑步建议】改为室内训练
+  原始请求：这两个城市今天适合户外跑步吗？
+  候选城市（规范化后）：成都、石家庄
+  逐城判断：
+  - 成都：阴，21℃，AQI 165，风速 4 km/h → 不建议户外（AQI 165 超过 100，空气质量不佳）
+  - 石家庄：晴，26℃，AQI 190，风速 8 km/h → 不建议户外（AQI 190 超过 100，空气质量不佳）
+  原因：所有可评估城市均未达到户外跑步条件，建议改室内或等天气好转再跑。
+
+==============================================================================
+D. 拉萨 → 没有模拟数据，无法评估 → 走室内分支
+输入: request='拉萨今天适合户外跑步吗？'  cities=['拉萨']
+节点执行轨迹（每个节点返回的字段名）:
+  normalize_cities -> [cities, errors]
+  fetch_weather -> [errors, weather_by_city]
+  judge_running -> [errors, judgments]
+  indoor_advice -> [advice_kind, summary]
+advice_kind : indoor
+errors      : ['未找到「拉萨」的模拟天气数据', '没有可评估的天气数据']
+summary:
+  【跑步建议】改为室内训练
+  原始请求：拉萨今天适合户外跑步吗？
+  候选城市（规范化后）：拉萨
+  逐城判断：无可用天气数据，无法评估户外跑步条件。
+  数据说明/错误记录：未找到「拉萨」的模拟天气数据；没有可评估的天气数据
+
+==============================================================================
+E. 别名 + 重复 + 空名称 + 缺失 → 规范化 & errors 追加 reducer
+输入: request='清洗城市名后帮我评估。'  cities=[' beijing ', '北京', '', '拉萨']
+节点执行轨迹（每个节点返回的字段名）:
+  normalize_cities -> [cities, errors]
+  fetch_weather -> [errors, weather_by_city]
+  judge_running -> [errors, judgments]
+  outdoor_advice -> [advice_kind, summary]
+advice_kind : outdoor
+errors      : ['忽略第 3 个城市：名称为空', '未找到「拉萨」的模拟天气数据']
+summary:
+  【跑步建议】可以安排户外跑步（至少一个候选城市适合）
+  原始请求：清洗城市名后帮我评估。
+  候选城市（规范化后）：北京、拉萨
+  逐城判断：
+  - 北京：晴，22℃，AQI 45，风速 9 km/h → 适合户外（晴、22℃、AQI 45、风速 9 km/h，均在设定阈值内）
+  可选户外城市：北京。其余城市请参考上面的原因。
+  数据说明/错误记录：忽略第 3 个城市：名称为空；未找到「拉萨」的模拟天气数据
+

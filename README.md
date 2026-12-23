@@ -1,0 +1,102 @@
+# LangGraph 实战实验区（M0–M2）
+
+以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent，再到带上下文记忆的持续对话 chat。
+
+> 当前公开版本包含 **M0–M2** 三个章节；后续章节整理后会继续更新。
+
+---
+
+## 章节导航
+
+### M0 环境与定位
+
+- [笔记.md](M0_环境与定位/笔记.md)：三框架定位、Python 3.11 公共环境、安装踩坑、最小模型请求与能力探测（工具调用/流式/usage/结构化输出）
+- [验收.md](M0_环境与定位/验收.md)
+- [Quickstart运行逻辑说明.md](M0_环境与定位/Quickstart运行逻辑说明.md)：官方 Quickstart 计算器 Agent 的逐步运行逻辑
+- [技术总结_M0与Quickstart.md](M0_环境与定位/技术总结_M0与Quickstart.md)：M0 探针与 Quickstart 的关系、职责边界与易错点
+- 代码：[src/quickstart.py](M0_环境与定位/src/quickstart.py)（手写 Quickstart，含中文注释）、`check_env.py`、`smoke_chat.py`、`probe_capabilities.py`
+
+### M1 纯函数 StateGraph
+
+- [笔记.md](M1_纯函数图/笔记.md)：`State` 设计、节点部分更新、`operator.add` reducer、条件分支、Mermaid
+- [验收.md](M1_纯函数图/验收.md)
+- [技术总结_并行与Reducer.md](M1_纯函数图/技术总结_并行与Reducer.md)：节点绑定、reducer 约定、fan-out/fan-in 与并行思路
+- 主实验：[src/pipeline.py](M1_纯函数图/src/pipeline.py)「候选城市跑步判断流水线」——全纯函数、无模型、可重复测试
+- 离线测试 25 个，全部通过（约 0.02s）
+
+### M2 模型与工具（真实接入）
+
+- [笔记.md](M2_模型与工具/笔记.md)：真实和风天气工具、手写 Graph 天气 Agent、`create_agent` 高层基线、结构化判断校验、上下文记忆 chat
+- [技术总结_M2.md](M2_模型与工具/技术总结_M2.md)：体系化总结
+- [调用链路顺序说明.md](M2_模型与工具/调用链路顺序说明.md)：一次提问从用户输入 → 模型 → 工具 → 回答的逐步时序
+- [验收.md](M2_模型与工具/验收.md)
+- 核心代码：
+  - [src/weather_tools.py](M2_模型与工具/src/weather_tools.py)：3 个真实 `@tool`（实况 / 3或7天预报 / 空气质量）
+  - [src/weather_agent_graph.py](M2_模型与工具/src/weather_agent_graph.py)：手写 Graph Agent（工具节点防御、`max_llm_calls` 预算）
+  - [src/create_agent_baseline.py](M2_模型与工具/src/create_agent_baseline.py)：`create_agent` 高层基线对照
+  - [src/structured_judgment.py](M2_模型与工具/src/structured_judgment.py)：真实事实 → Pydantic 结构化判断 → 代码校验
+  - [src/chat_memory.py](M2_模型与工具/src/chat_memory.py)：**带上下文记忆的持续对话 chat**（`MemoryChat` + 交互 CLI + `--demo`）
+- 离线测试 15 个，全部通过（约 0.05s，FakeModel/假工具/合成事实，不联网）
+
+### 公共资源
+
+- [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
+- [来源与版本核对.md](来源与版本核对.md)：官方入口与版本快照
+- [common/labconfig.py](common/labconfig.py)：读取本地配置 `[llm]` / `[qweather]`，凭据输出自动脱敏
+- [common/qweather.py](common/qweather.py)：真实和风天气只读 HTTP 客户端
+- [config.example.toml](config.example.toml)：配置模板（无真实 key）
+- [requirements.txt](requirements.txt) / [requirements-lock.txt](requirements-lock.txt)
+
+---
+
+## 快速开始
+
+环境：Windows + Python 3.11+（本项目在 Python 3.11.9 上验证），核心依赖 `langgraph 1.3.6`、`langchain 1.7.1`、`langchain-openai 1.8.11`。
+
+```powershell
+# 1. 创建并激活虚拟环境
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. 复制配置模板，填入你自己的模型与（可选）和风天气配置
+Copy-Item config.example.toml config.toml
+# [llm]     ：OpenAI 兼容端点、api_key、model（M0/M2 需要）
+# [qweather]：和风天气专属 api_host、api_key（M2 的真实天气工具需要；M1 不需要）
+
+# 3. 运行实验（输出会同时写入该章 output/*.log）
+cmd /c "run.cmd M0 smoke_chat.py"
+cmd /c "run.cmd M1 exp2_pipeline_demo.py" # M1 主流水线演示；其余实验见 M1 笔记
+cmd /c "run.cmd M1 test_pipeline.py"
+cmd /c "run.cmd M2 demo_real_tools.py"
+cmd /c "run.cmd M2 weather_agent_graph.py"
+cmd /c "run.cmd M2 create_agent_baseline.py"
+cmd /c "run.cmd M2 structured_judgment.py"
+cmd /c "run.cmd M2 chat_memory.py --demo"
+cmd /c "run.cmd M2 chat_memory.py"       # 进入交互式持续对话
+cmd /c "run.cmd M2 test_m2_offline.py"
+```
+
+> `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
+> M2 的真实脚本会消耗少量云端模型与天气 API 配额，返回数值随实际时间变化；离线测试不联网。
+> 仓库中的实测日志是 2026-12-23 的快照，仅作学习记录。
+
+---
+
+## 隐私与凭据
+
+- 真实配置只放本地 `config.toml`，**已被 `.gitignore` 排除**；仓库只保留无真实值的 `config.example.toml`。
+- 仓库中的日志、笔记与结果均为脱敏版本：模型端点/本地绝对路径用占位符表示，凭据统一显示为 `<REDACTED>`。
+- 不要把自己的 `config.toml`、`.venv/` 或 IDE 目录提交到版本库。
+- M2 的三个天气工具全部是只读 GET 查询；真实邮箱、写操作或支付类工具不在本仓库范围内。
+
+---
+
+## 测试与验证
+
+| 模块 | 测试 | 说明 |
+|---|---|---|
+| M1 | `M1_纯函数图/src/test_pipeline.py` | 25 个离线 unittest，纯函数流水线、reducer、并行写冲突、分支路由 |
+| M2 | `M2_模型与工具/src/test_m2_offline.py` | 15 个离线 unittest，FakeModel 驱动手写图所有分支、工具节点防御、预算、结构化校验、记忆历史 |
+
+M0/M2 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；离线测试用于持续回归。

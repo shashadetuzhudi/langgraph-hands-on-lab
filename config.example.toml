@@ -1,0 +1,18 @@
+# 复制为 config.toml 后填写。config.toml 已被 .gitignore 排除，不会入库。
+# 这是本学习区唯一的真实凭据落点：章节代码只通过 common/labconfig.py 读取它。
+
+[llm]
+# OpenAI 兼容端点。写不带结尾斜杠的地址即可；
+# 若不以 /v1 结尾，common/labconfig.py 会自动补上 /v1（LangChain 需要）。
+base_url = "https://<your-openai-compatible-endpoint>/compatible-mode/v1"
+api_key = "<your-api-key>"
+model = "<your-model-name>"
+timeout = 60.0
+
+[qweather]
+# 真实和风天气 API（M2 的真实天气工具使用）。api_host 是控制台分配的专属 API Host。
+# 若暂不使用真实天气，可以删除整个 [qweather] 段，m0/m1 等纯函数实验不受影响。
+api_key = "<your-qweather-api-key>"
+api_host = "https://<your-dedicated-api-host>"
+timeout = 15.0
+trust_env = false

@@ -1,0 +1,49 @@
+== run M2 / structured_judgment.py (2026-12-23 17:03:00) ==
+城市: 广州
+
+== 1. 工具提供的真实事实 ==
+{
+  "city": "广州",
+  "weather": {
+    "city": "广州",
+    "condition": "阴",
+    "temp_c": 21,
+    "feels_like_c": 20,
+    "humidity_pct": 64,
+    "wind_dir": "北风",
+    "wind_scale": "3",
+    "wind_speed_kmh": 13,
+    "precip_mm": 0,
+    "observed_at": "2026-12-23T16:48+08:00",
+    "source": "QWeather /v7/weather/now"
+  },
+  "air_quality": {
+    "city": "广州",
+    "aqi": 50,
+    "category": "优",
+    "primary_pollutant": null,
+    "index_code": "cn-mee",
+    "index_name": "AQI (CN)",
+    "source": "QWeather /airquality/v1/current"
+  }
+}
+
+== 2. 模型的结构化判断（Pydantic 对象） ==
+{
+  "suitable": "yes",
+  "temperature_c": 21.0,
+  "aqi": 50,
+  "reasons": [
+    "AQI 50（优），未超过 100",
+    "气温 21℃，处于 8–28℃ 适宜区间",
+    "降水 0mm，天气为阴，无雨雪雾霾等触发项"
+  ],
+  "advice": "各项指标良好，可正常安排户外跑步，注意热身与补水。"
+}
+
+== 3. 代码独立算出的规则档位 ==
+expected = yes
+
+== 4. 代码校验结果 ==
+✅ 通过：事实引用一致、档位符合规则、reasons/advice 非空
+== exit code 0 ==

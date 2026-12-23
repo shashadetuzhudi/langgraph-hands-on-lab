@@ -1,0 +1,35 @@
+== run M0 / probe_capabilities.py (2026-12-23 11:18:12) ==
+端点: {'base_url': 'https://<YOUR_LLM_BASE_URL>', 'api_key': '<REDACTED>', 'model': 'qwen4-max', 'timeout': 120.0}
+探测时间: 2026-12-23T11:18:12
+
+[basic] 开始...
+[basic] OK
+    reply: 1+1 等于 2。
+    elapsed_s: 1.58
+    usage_metadata: {'input_tokens': 40, 'output_tokens': 54, 'total_tokens': 94, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 44}}
+
+[tools] 开始...
+[tools] OK
+    elapsed_s: 1.19
+    usage_metadata: {'input_tokens': 185, 'output_tokens': 43, 'total_tokens': 228, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 16}}
+    tool_calls_received: [{'name': 'get_weather', 'args': {'city': '北京'}, 'id': 'call_eb642f9ab9334ef0b9fa51cd', 'type': 'tool_call'}]
+
+[stream] 开始...
+[stream] OK
+    elapsed_s: 1.39
+    ttft_s: 0.95
+    chunks: 18
+    streamed_text: 1、2、3、4、5、6、7、8
+
+[structured] 开始...
+[structured] OK
+    elapsed_s: 3.7
+    result: {'suitable': 'yes', 'reasons': ['晴天气温22℃，处于跑步舒适区间（约10-25℃），体感良好', 'AQI 45 属优良空气，运动时大量换气也较安全', '微风有利于散热，无明显风雨或极端天气阻碍'], 'advice': '今天很适合户外跑步，建议穿短袖短裤、跑前补水，晴天注意防晒并避开正午强日照时段。'}
+
+== 汇总 ==
+  basic      ✅
+  tools      ✅
+  stream     ✅
+  structured ✅
+已写入: <PROJECT_ROOT>\M0_环境与定位\output\capabilities.json
+== exit code 0 ==

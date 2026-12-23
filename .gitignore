@@ -1,0 +1,21 @@
+# 公共环境与本地凭据：绝不入库
+.venv/
+.idea/
+.vscode/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+
+# 真实配置（含 key）不入库，只保留 example
+config.toml
+**/config.toml
+!config.example.toml
+
+# 实验产物中的持久化文件与日志
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+logs/
+*.sqlite-journal

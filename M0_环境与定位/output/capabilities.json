@@ -1,0 +1,126 @@
+{
+  "endpoint": {
+    "base_url": "https://<YOUR_LLM_BASE_URL>",
+    "api_key": "<REDACTED>",
+    "model": "qwen4-max",
+    "timeout": 120.0
+  },
+  "results": {
+    "basic": {
+      "ok": true,
+      "reply": "1+1 等于 2。",
+      "elapsed_s": 1.64,
+      "usage_metadata": {
+        "input_tokens": 40,
+        "output_tokens": 28,
+        "total_tokens": 68,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 18
+        }
+      },
+      "raw_token_usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 40,
+        "total_tokens": 68,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 18,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": 40
+        }
+      },
+      "model_name": "qwen4-max",
+      "model_returned": "qwen4-max",
+      "finish_reason": "stop"
+    },
+    "tools": {
+      "ok": true,
+      "elapsed_s": 1.89,
+      "tool_schema_sent": {
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "description": "查询某个城市今天的天气（模拟数据）。city 填中文城市名。",
+          "parameters": {
+            "properties": {
+              "city": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "city"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "tool_calls_received": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "北京"
+          },
+          "id": "call_f970965454534945a66467b7",
+          "type": "tool_call"
+        }
+      ],
+      "content": "",
+      "finish_reason": "tool_calls",
+      "usage_metadata": {
+        "input_tokens": 185,
+        "output_tokens": 40,
+        "total_tokens": 225,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 13
+        }
+      }
+    },
+    "stream": {
+      "ok": true,
+      "chunks": 18,
+      "ttft_s": 1.0,
+      "elapsed_s": 1.47,
+      "streamed_text": "1、2、3、4、5、6、7、8",
+      "stream_usage_requested": true,
+      "usage_in_stream": {
+        "input_tokens": 43,
+        "output_tokens": 55,
+        "total_tokens": 98,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 38
+        }
+      }
+    },
+    "structured": {
+      "ok": true,
+      "elapsed_s": 2.86,
+      "result_type": "RunJudgment",
+      "result": {
+        "suitable": "yes",
+        "reasons": [
+          "晴天气温22℃，处于跑步舒适温度区间（约10-25℃）",
+          "AQI 45属优良水平，空气质量对呼吸系统无明显负担",
+          "微风无强风或降水影响，体感与安全性良好"
+        ],
+        "advice": "今天条件很适合户外跑步，可按常规计划进行30-60分钟有氧跑，注意补水并做好防晒。"
+      }
+    }
+  }
+}

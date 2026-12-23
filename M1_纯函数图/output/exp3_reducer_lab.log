@@ -1,0 +1,25 @@
+== run M1 / exp3_reducer_lab.py (2026-12-23 14:54:27) ==
+========================================================================
+1) 顺序：first 写 ['A']，second 写 ['B']；无 reducer（默认覆盖）
+   最终 log = ['B']
+   预期 ['B']（初始值和 A 都被覆盖掉了）: ✅
+========================================================================
+2) 顺序：first 写 ['A']，second 写 ['B']；log 带 operator.add
+   最终 log = ['初始', 'A', 'B']
+   预期 ['初始', 'A', 'B']（三次都在，按发生顺序追加）: ✅
+========================================================================
+3a) 并行：left 和 right 同一 super-step 各写 ['left'] / ['right']；无 reducer
+   触发异常: langgraph.errors.InvalidUpdateError
+   异常信息（节选）: At key 'log': Can receive only one value per step. Use an Annotated key to handle multiple values. For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE
+   预期：框架拒绝“两个并行节点同时覆盖同一个无 reducer 字段”: ✅
+========================================================================
+3b) 并行：同样两个节点，但 log 带 operator.add
+   最终 log = ['初始', 'left', 'right']
+   预期：初始、left、right 三者都在（并行顺序不保证，这里按内容核对）: ✅
+========================================================================
+结论：
+  • 无 reducer 的字段：新值覆盖旧值（顺序节点）；并行同时写同一字段 → 冲突报错。
+  • 带 operator.add 的字段：每次写入追加合并；并行写也能合并（但顺序不作保证）。
+  • 想让多个节点共同累积同一字段，就给它配 reducer；想“最后一次说了算”就不配。
+总检查: ✅ 全部符合预期
+== exit code 0 ==
