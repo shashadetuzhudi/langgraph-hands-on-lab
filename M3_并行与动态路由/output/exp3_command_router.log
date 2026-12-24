@@ -1,0 +1,44 @@
+== run M3 / exp3_command_router.py (2026-12-23 16:38:58) ==
+=== Command 同时更新 State + 跳转：数据质量路由 ===
+==============================================================================
+A. 数据齐全 → judge_node
+实际执行节点序列: data_check → judge_node
+attempts = 0
+route_note（最近一次路由说明） = 数据齐全（attempts=0）→ judge_node
+route_history（追加 reducer，完整轨迹）:
+  - 数据齐全（attempts=0）→ judge_node
+retry_log = []
+verdict = 适合户外跑步
+summary = 城市 北京 数据齐全：晴，22℃，AQI 45，风速 9 km/h。判定：适合户外跑步。
+检查：节点序列/补查次数/判定符合预期 → ✅
+
+==============================================================================
+B. 数据缺失但可恢复（上海第一次补查成功）
+实际执行节点序列: data_check → retry_fetch_node → data_check → judge_node
+attempts = 1
+route_note（最近一次路由说明） = 数据齐全（attempts=1）→ judge_node
+route_history（追加 reducer，完整轨迹）:
+  - 数据缺失（attempts=0）→ retry_fetch_node（第 1 次补查）
+  - 数据齐全（attempts=1）→ judge_node
+retry_log = ['第 1 次补查[上海]：取到数据']
+verdict = 适合户外跑步
+summary = 城市 上海 数据齐全：多云，20℃，AQI 55，风速 11 km/h。判定：适合户外跑步。
+检查：节点序列/补查次数/判定符合预期 → ✅
+
+==============================================================================
+C. 数据缺失且补查 2 次仍失败（拉萨）→ explain_node
+实际执行节点序列: data_check → retry_fetch_node → data_check → retry_fetch_node → data_check → explain_node
+attempts = 2
+route_note（最近一次路由说明） = 补查次数用完（attempts=2）→ explain_node
+route_history（追加 reducer，完整轨迹）:
+  - 数据缺失（attempts=0）→ retry_fetch_node（第 1 次补查）
+  - 数据缺失（attempts=1）→ retry_fetch_node（第 2 次补查）
+  - 补查次数用完（attempts=2）→ explain_node
+retry_log = ['第 1 次补查[拉萨]：仍无数据', '第 2 次补查[拉萨]：仍无数据']
+verdict = 无法判断（数据缺失）
+summary = 城市 拉萨 经过 2 次补查仍没有完整天气数据，无法评估是否适合户外跑步。已停止补查，避免继续空转消耗预算。
+检查：节点序列/补查次数/判定符合预期 → ✅
+
+总检查: ✅ 全部符合预期
+报告已写入: <PROJECT_ROOT>\M3_并行与动态路由\output\command_router_report.txt
+== exit code 0 ==

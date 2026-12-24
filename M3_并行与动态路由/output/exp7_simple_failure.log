@@ -1,0 +1,15 @@
+== run M3 / exp7_simple_failure.py (2026-12-24 10:00:50) ==
+输入: [{'name': '小明', 'age': 18}, {'name': '小刚', 'age': -1}, {'name': '小红', 'age': 20}]
+
+== stream_mode='updates'：每个 worker 的部分更新 ==
+  [1] grow_one -> {'results': [{'name': '小明', 'age': 19}]}
+  [2] grow_one -> {'errors': ['小刚: 年龄不能为负数']}
+  [3] grow_one -> {'results': [{'name': '小红', 'age': 21}]}
+  [4] finish -> （无新字段：finish 只作汇合收尾）
+
+== invoke：最终 State ==
+results（主数据，仅成功）: [{'name': '小明', 'age': 19}, {'name': '小红', 'age': 21}]
+errors （失败原因）     : ['小刚: 年龄不能为负数']
+
+检查：失败只进 errors、主数据仍是完整的两条成功结果 → ✅
+== exit code 0 ==

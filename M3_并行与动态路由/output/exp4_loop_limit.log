@@ -1,0 +1,42 @@
+== run M3 / exp4_loop_limit.py (2026-12-23 16:39:03) ==
+=== 循环控制三层防线实验 ===
+==============================================================================
+1) 显式业务上限：max_attempts=3，worker 永远失败（默认 recursion_limit 很大）
+status = stopped_explicit_cap
+attempts = 3
+summary = 已尝试 3 次仍失败，达到显式业务上限 max_attempts=3，停止重试。这是可解释的业务失败结果（非异常崩溃）；真实项目可在此返回降级数据或告警。
+log:
+  - 第 1 次尝试：失败（remaining_steps=10006）
+  - 第 2 次尝试：失败（remaining_steps=10005）
+  - 第 3 次尝试：失败（remaining_steps=10004）
+检查：恰好尝试 3 次即停止，返回可解释业务失败 → ✅
+
+==============================================================================
+2) 可恢复：succeed_on_attempt=2，max_attempts=5
+status = success | attempts = 2 | summary = 第 2 次尝试成功，停止重试。
+log = ['第 1 次尝试：失败（remaining_steps=10006）', '第 2 次尝试：成功（remaining_steps=10005）']
+检查：第 2 次成功即停止 → ✅
+
+==============================================================================
+3) RemainingSteps 主动收尾：max_attempts=1000，recursion_limit=8（guard_with_remaining_steps=True）
+status = stopped_remaining_steps
+attempts = 6
+summary = 检测到 remaining_steps=1，即将达到框架递归上限，主动收尾停止重试；已尝试 6 次。
+log:
+  - 第 1 次尝试：失败（remaining_steps=7）
+  - 第 2 次尝试：失败（remaining_steps=6）
+  - 第 3 次尝试：失败（remaining_steps=5）
+  - 第 4 次尝试：失败（remaining_steps=4）
+  - 第 5 次尝试：失败（remaining_steps=3）
+  - 第 6 次尝试：失败（remaining_steps=2）
+检查：远未到 max_attempts 就被 RemainingSteps 保护主动收尾，无异常 → ✅
+
+==============================================================================
+4) 不设 RemainingSteps 保护：max_attempts=1000，recursion_limit=8 → 硬上限抛错
+捕获异常类型: langgraph.errors.GraphRecursionError
+异常信息: Recursion limit of 8 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+检查：触发 langgraph.errors.GraphRecursionError 并被调用方捕获 → ✅
+
+总检查: ✅ 全部符合预期
+报告已写入: <PROJECT_ROOT>\M3_并行与动态路由\output\loop_limit_report.txt
+== exit code 0 ==

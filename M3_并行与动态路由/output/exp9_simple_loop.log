@@ -1,0 +1,29 @@
+== run M3 / exp9_simple_loop.py (2026-12-24 10:44:18) ==
+==============================================================================
+1) 显式业务上限：max_attempts=3，永远失败（succeed_on=0）
+  [1] work -> {'attempts': 1, 'message': '第 1 次尝试：失败（remaining_steps=10006）'}
+  [2] work -> {'attempts': 2, 'message': '第 2 次尝试：失败（remaining_steps=10005）'}
+  [3] work -> {'attempts': 3, 'message': '第 3 次尝试：失败（remaining_steps=10004）'}
+  [4] stop -> {'status': 'stopped_max_attempts', 'message': '已尝试 3 次仍失败，达到显式上限 max_attempts=3，停止重试。'}
+最终: stopped_max_attempts | 已尝试 3 次仍失败，达到显式上限 max_attempts=3，停止重试。 
+
+==============================================================================
+2) 可成功：succeed_on=2，max_attempts=5 → 第 2 次成功后立即停止
+最终: success | attempts = 2 | 第 2 次尝试成功，停止重试。 
+
+==============================================================================
+3) RemainingSteps 主动收尾：max_attempts=1000，recursion_limit=8（远未到业务上限就快撞框架上限）
+  [1] work -> {'attempts': 1, 'message': '第 1 次尝试：失败（remaining_steps=7）'}
+  [2] work -> {'attempts': 2, 'message': '第 2 次尝试：失败（remaining_steps=6）'}
+  [3] work -> {'attempts': 3, 'message': '第 3 次尝试：失败（remaining_steps=5）'}
+  [4] work -> {'attempts': 4, 'message': '第 4 次尝试：失败（remaining_steps=4）'}
+  [5] work -> {'attempts': 5, 'message': '第 5 次尝试：失败（remaining_steps=3）'}
+  [6] work -> {'attempts': 6, 'message': '第 6 次尝试：失败（remaining_steps=2）'}
+  [7] wrap -> {'status': 'stopped_remaining_steps', 'message': '检测到 remaining_steps=1，即将到达框架递归上限，主动收尾停止；已尝试 6 次。'}
+最终: stopped_remaining_steps | attempts = 6 | 检测到 remaining_steps=1，即将到达框架递归上限，主动收尾停止；已尝试 6 次。 
+
+==============================================================================
+4) 不设 RemainingSteps 保护：max_attempts=1000，recursion_limit=8 → 框架硬上限抛错
+捕获: langgraph.errors.GraphRecursionError
+消息: Recursion limit of 8 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+== exit code 0 ==

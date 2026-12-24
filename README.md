@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M2）
+# LangGraph 实战实验区（M0–M3）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent，再到带上下文记忆的持续对话 chat。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制。
 
-> 当前公开版本包含 **M0–M2** 三个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M3** 四个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -38,6 +38,20 @@
   - [src/structured_judgment.py](M2_模型与工具/src/structured_judgment.py)：真实事实 → Pydantic 结构化判断 → 代码校验
   - [src/chat_memory.py](M2_模型与工具/src/chat_memory.py)：**带上下文记忆的持续对话 chat**（`MemoryChat` + 交互 CLI + `--demo`）
 - 离线测试 15 个，全部通过（约 0.05s，FakeModel/假工具/合成事实，不联网）
+
+### M3 并行与动态路由（确定性工作流进阶）
+
+- [笔记.md](M3_并行与动态路由/笔记.md)：Send 动态 fan-out/fan-in、失败分支隔离、`Command` 路由、显式循环上限与 Mermaid
+- [技术总结_M3.md](M3_并行与动态路由/技术总结_M3.md)：`Send`+reducer、`results/errors` 双通道、Command vs 显式条件边、三层循环控制、State 快照语义
+- [技术重点与难点.md](M3_并行与动态路由/技术重点与难点.md)：10 个易混点逐个拆解（任务清单 vs 结果列表、update/goto/updates、阈值 `<=2` vs `<=3` 等）
+- [验收.md](M3_并行与动态路由/验收.md)
+- 核心代码（全部纯函数、离线、不调用模型/不联网）：
+  - [src/weather_fanout.py](M3_并行与动态路由/src/weather_fanout.py)：`Send` 动态并行取数 + reducer 汇总 + 失败隔离
+  - [src/command_router.py](M3_并行与动态路由/src/command_router.py)：`Command(update, goto)` 数据质量路由（齐全/补查/次数用完说明）
+  - [src/loop_guard.py](M3_并行与动态路由/src/loop_guard.py)：显式 `max_attempts`、`RemainingSteps` 主动收尾、`recursion_limit` 硬兜底
+  - 正式实验 `exp1`–`exp5` + 极简学习版 `exp6`–`exp11`（姓名年龄 +1 的 Send/失败隔离、成绩检查的 Command/显式条件边、循环保护 `wrap` 等）
+  - [src/test_workflows.py](M3_并行与动态路由/src/test_workflows.py)：24 个离线 unittest，全部通过（约 0.04s）
+  - `output/`：实验日志、报告、3 张 Mermaid 图（Send / Command / Loop）
 
 ### 公共资源
 
@@ -75,11 +89,15 @@ cmd /c "run.cmd M2 structured_judgment.py"
 cmd /c "run.cmd M2 chat_memory.py --demo"
 cmd /c "run.cmd M2 chat_memory.py"       # 进入交互式持续对话
 cmd /c "run.cmd M2 test_m2_offline.py"
+cmd /c "run.cmd M3 exp1_send_dynamic_fanout.py"  # Send 动态 fan-out；其余正式/极简实验见 M3 笔记
+cmd /c "run.cmd M3 exp6_simple_send.py"          # 极简版：三个人年龄各 +1
+cmd /c "run.cmd M3 test_workflows.py"            # M3 离线测试
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
 > M2 的真实脚本会消耗少量云端模型与天气 API 配额，返回数值随实际时间变化；离线测试不联网。
-> 仓库中的实测日志是 2026-12-23 的快照，仅作学习记录。
+> M3 全部是确定性纯函数实验，可任意重复运行、不消耗 API 配额。
+> 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
 
@@ -98,5 +116,6 @@ cmd /c "run.cmd M2 test_m2_offline.py"
 |---|---|---|
 | M1 | `M1_纯函数图/src/test_pipeline.py` | 25 个离线 unittest，纯函数流水线、reducer、并行写冲突、分支路由 |
 | M2 | `M2_模型与工具/src/test_m2_offline.py` | 15 个离线 unittest，FakeModel 驱动手写图所有分支、工具节点防御、预算、结构化校验、记忆历史 |
+| M3 | `M3_并行与动态路由/src/test_workflows.py` | 24 个离线 unittest，Send 动态 fan-out、失败隔离、Command 路由、RemainingSteps/递归上限 |
 
-M0/M2 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；离线测试用于持续回归。
+M0/M2 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3 的确定性实验日志保存在其 `output/`；离线测试用于持续回归。

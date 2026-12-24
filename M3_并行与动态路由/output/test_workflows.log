@@ -1,0 +1,31 @@
+== run M3 / test_workflows.py (2026-12-23 16:41:43) ==
+test_command_updates_state_and_goto_together (__main__.CommandRouterTests.test_command_updates_state_and_goto_together) ... ok
+test_complete_but_bad_weather_judges_unsuitable (__main__.CommandRouterTests.test_complete_but_bad_weather_judges_unsuitable) ... ok
+test_complete_goes_directly_to_judge (__main__.CommandRouterTests.test_complete_goes_directly_to_judge) ... ok
+test_missing_but_recoverable_retries_once (__main__.CommandRouterTests.test_missing_but_recoverable_retries_once) ... ok
+test_retry_node_is_pure_partial_update (__main__.CommandRouterTests.test_retry_node_is_pure_partial_update) ... ok
+test_unrecoverable_exhausts_budget_and_explains (__main__.CommandRouterTests.test_unrecoverable_exhausts_budget_and_explains) ... ok
+test_explicit_max_attempts_stops_with_explainable_status (__main__.LoopGuardTests.test_explicit_max_attempts_stops_with_explainable_status) ... ok
+test_hard_recursion_limit_raises_graph_recursion_error (__main__.LoopGuardTests.test_hard_recursion_limit_raises_graph_recursion_error) ... ok
+test_reactive_graph_still_honours_explicit_cap_when_reachable (__main__.LoopGuardTests.test_reactive_graph_still_honours_explicit_cap_when_reachable) ... ok
+test_remaining_steps_guard_wraps_up_before_framework_error (__main__.LoopGuardTests.test_remaining_steps_guard_wraps_up_before_framework_error) ... ok
+test_remaining_steps_values_decrease_step_by_step (__main__.LoopGuardTests.test_remaining_steps_values_decrease_step_by_step) ... ok
+test_route_functions_are_pure_decisions (__main__.LoopGuardTests.test_route_functions_are_pure_decisions) ... ok
+test_success_before_cap_stops_immediately (__main__.LoopGuardTests.test_success_before_cap_stops_immediately) ... ok
+test_aggregate_is_order_independent_and_only_uses_ok_results (__main__.WeatherFanoutTests.test_aggregate_is_order_independent_and_only_uses_ok_results) ... ok
+test_all_failed_status_and_empty_main_data (__main__.WeatherFanoutTests.test_all_failed_status_and_empty_main_data) ... ok
+test_all_success_complete_and_request_order_preserved (__main__.WeatherFanoutTests.test_all_success_complete_and_request_order_preserved) ... ok
+test_dispatch_returns_one_send_per_city_with_private_payload (__main__.WeatherFanoutTests.test_dispatch_returns_one_send_per_city_with_private_payload) ... ok
+test_errors_reducer_collects_from_normalize_and_workers (__main__.WeatherFanoutTests.test_errors_reducer_collects_from_normalize_and_workers) ... ok
+test_failure_worker_returns_only_errors_channel (__main__.WeatherFanoutTests.test_failure_worker_returns_only_errors_channel) ... ok
+test_graph_run_does_not_mutate_global_fake_data (__main__.WeatherFanoutTests.test_graph_run_does_not_mutate_global_fake_data) ... ok
+test_normalize_alias_trim_dedupe_and_errors (__main__.WeatherFanoutTests.test_normalize_alias_trim_dedupe_and_errors) ... ok
+test_partial_failure_is_isolated_from_main_data (__main__.WeatherFanoutTests.test_partial_failure_is_isolated_from_main_data) ... ok
+test_success_worker_returns_only_results_channel (__main__.WeatherFanoutTests.test_success_worker_returns_only_results_channel) ... ok
+test_worker_count_is_dynamic_and_aggregate_runs_once (__main__.WeatherFanoutTests.test_worker_count_is_dynamic_and_aggregate_runs_once) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.044s
+
+OK
+== exit code 0 ==

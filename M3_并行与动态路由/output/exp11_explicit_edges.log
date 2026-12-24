@@ -1,0 +1,52 @@
+== run M3 / exp11_explicit_edges.py (2026-12-24 13:22:18) ==
+==============================================================================
+A. 数据齐全（95 分）
+初始: {'score': 95, 'attempts': 0, 'max_attempts': 2, 'recover': False}
+执行轨迹（stream_mode='updates'）：
+  [1] check -> {'note': '检查：数据齐全（score=95）'}
+  [2] judge -> {'result': '95 分：及格', 'note': '数据有效（score=95）→ judge'}
+最终 attempts: 0 | result: 95 分：及格
+最终 note（最近一次过程说明）: 数据有效（score=95）→ judge
+
+==============================================================================
+B. 数据缺失，但补查能拿到（recover=True → 88 分）
+初始: {'score': None, 'attempts': 0, 'max_attempts': 2, 'recover': True}
+执行轨迹（stream_mode='updates'）：
+  [1] check -> {'note': '检查：数据缺失（attempts=0）'}
+  [2] retry -> {'attempts': 1, 'score': 88, 'note': '第 1 次补查完成（score=88）'}
+  [3] check -> {'note': '检查：数据齐全（score=88）'}
+  [4] judge -> {'result': '88 分：及格', 'note': '数据有效（score=88）→ judge'}
+最终 attempts: 1 | result: 88 分：及格
+最终 note（最近一次过程说明）: 数据有效（score=88）→ judge
+
+==============================================================================
+C. 数据缺失，补查到次数用完仍拿不到（recover=False）
+初始: {'score': None, 'attempts': 0, 'max_attempts': 2, 'recover': False}
+执行轨迹（stream_mode='updates'）：
+  [1] check -> {'note': '检查：数据缺失（attempts=0）'}
+  [2] retry -> {'attempts': 1, 'score': None, 'note': '第 1 次补查完成（score=None）'}
+  [3] check -> {'note': '检查：数据缺失（attempts=1）'}
+  [4] retry -> {'attempts': 2, 'score': None, 'note': '第 2 次补查完成（score=None）'}
+  [5] check -> {'note': '检查：数据缺失（attempts=2）'}
+  [6] explain -> {'result': '成绩数据缺失：已补查 2 次仍未成功，停止。', 'note': '补查次数用完（attempts=2）→ explain'}
+最终 attempts: 2 | result: 成绩数据缺失：已补查 2 次仍未成功，停止。
+最终 note（最近一次过程说明）: 补查次数用完（attempts=2）→ explain
+
+==============================================================================
+D. 业务上限很大（max_attempts=1000），但 recursion_limit=8 → RemainingSteps 主动 wrap
+初始: {'score': None, 'attempts': 0, 'max_attempts': 1000, 'recover': False} | config: {'recursion_limit': 8}
+执行轨迹（stream_mode='updates'）：
+  [1] check -> {'note': '检查：数据缺失（attempts=0）'}
+  [2] retry -> {'attempts': 1, 'score': None, 'note': '第 1 次补查完成（score=None）'}
+  [3] check -> {'note': '检查：数据缺失（attempts=1）'}
+  [4] retry -> {'attempts': 2, 'score': None, 'note': '第 2 次补查完成（score=None）'}
+  [5] check -> {'note': '检查：数据缺失（attempts=2）'}
+  [6] wrap -> {'result': '检测到 remaining_steps=2，即将到达框架递归上限，主动停止；已补查 2 次成绩。', 'note': '接近框架递归上限（remaining_steps=2）→ wrap'}
+最终 attempts: 2 | result: 检测到 remaining_steps=2，即将到达框架递归上限，主动停止；已补查 2 次成绩。
+最终 note（最近一次过程说明）: 接近框架递归上限（remaining_steps=2）→ wrap
+
+==============================================================================
+E. 关闭 RemainingSteps 保护（use_guard=False），业务上限仍 1000，recursion_limit=8 → 硬上限抛错
+捕获: langgraph.errors.GraphRecursionError
+消息: Recursion limit of 8 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+== exit code 0 ==

@@ -1,0 +1,115 @@
+== run M3 / exp5_mermaid.py (2026-12-23 16:39:20) ==
+==============================================================================
+Send 动态 fan-out / fan-in 图  [send_graph]
+业务节点: ['aggregate_results', 'fetch_city', 'normalize_cities']
+边（* 表示条件边/Command 虚线边）:
+  __start__ -> normalize_cities
+  fetch_city -> aggregate_results
+  normalize_cities -> fetch_city *
+  aggregate_results -> __end__
+-- Mermaid --
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	normalize_cities(normalize_cities)
+	fetch_city(fetch_city)
+	aggregate_results(aggregate_results)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> normalize_cities;
+	fetch_city --> aggregate_results;
+	normalize_cities -.-> fetch_city;
+	aggregate_results --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+已写入: send_graph.mmd / send_graph.md
+
+==============================================================================
+Command 路由小图  [command_graph]
+业务节点: ['data_check', 'explain_node', 'judge_node', 'retry_fetch_node']
+边（* 表示条件边/Command 虚线边）:
+  __start__ -> data_check
+  data_check -> explain_node *
+  data_check -> judge_node *
+  data_check -> retry_fetch_node *
+  retry_fetch_node -> data_check
+  explain_node -> __end__
+  judge_node -> __end__
+-- Mermaid --
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	data_check(data_check)
+	retry_fetch_node(retry_fetch_node)
+	judge_node(judge_node)
+	explain_node(explain_node)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> data_check;
+	data_check -.-> explain_node;
+	data_check -.-> judge_node;
+	data_check -.-> retry_fetch_node;
+	retry_fetch_node --> data_check;
+	explain_node --> __end__;
+	judge_node --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+已写入: command_graph.mmd / command_graph.md
+
+==============================================================================
+显式上限 + RemainingSteps 循环图  [loop_graph]
+业务节点: ['report_success', 'stop_max_attempts', 'work', 'wrap_up_remaining']
+边（* 表示条件边/Command 虚线边）:
+  __start__ -> work
+  work -> report_success *
+  work -> stop_max_attempts *
+  work -> work *
+  work -> wrap_up_remaining *
+  report_success -> __end__
+  stop_max_attempts -> __end__
+  wrap_up_remaining -> __end__
+-- Mermaid --
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	work(work)
+	report_success(report_success)
+	stop_max_attempts(stop_max_attempts)
+	wrap_up_remaining(wrap_up_remaining)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> work;
+	work -.-> report_success;
+	work -.-> stop_max_attempts;
+	work -.-> wrap_up_remaining;
+	report_success --> __end__;
+	stop_max_attempts --> __end__;
+	wrap_up_remaining --> __end__;
+	work -.-> work;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+已写入: loop_graph.mmd / loop_graph.md
+
+== 结构核对 ==
+  ✅ send 图：normalize_cities -.-> fetch_city 是条件边
+  ✅ send 图：fetch_city --> aggregate_results 是普通边
+  ✅ command 图：data_check 有 3 条虚线出边（judge/retry/explain）
+  ✅ command 图：retry_fetch_node --> data_check 是普通回边
+  ✅ loop 图：work -.-> work 条件自环存在
+总检查: ✅ 全部符合预期
+== exit code 0 ==

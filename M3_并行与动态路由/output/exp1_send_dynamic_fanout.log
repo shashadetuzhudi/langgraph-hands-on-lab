@@ -1,0 +1,53 @@
+== run M3 / exp1_send_dynamic_fanout.py (2026-12-23 16:38:50) ==
+=== Send 动态 fan-out 演示（同一张已编译图，输入城市数可变）===
+==============================================================================
+场景：3 个城市  cities=['北京', '上海', '成都']
+节点执行轨迹（stream_mode='updates'）：
+  normalize_cities: 更新字段=['cities', 'errors']
+  fetch_city 实例#1: 自己这一路的结果城市=['北京']
+  fetch_city 实例#2: 自己这一路的结果城市=['上海']
+  fetch_city 实例#3: 自己这一路的结果城市=['成都']
+  aggregate_results（fan-in）: 更新字段=['status', 'summary', 'weather_by_city']
+最终 status = complete
+weather_by_city 的城市顺序 = ['北京', '上海', '成都']
+summary:
+  【并行天气采集汇总】
+  原始请求：查询3 个城市的天气
+  请求城市：北京、上海、成都
+  成功城市（3/3）：北京、上海、成都
+  主数据 weather_by_city（逐城）：
+  - 北京：晴，22℃，AQI 45，风速 9 km/h
+  - 上海：多云，20℃，AQI 55，风速 11 km/h
+  - 成都：阴，21℃，AQI 165，风速 4 km/h
+  整体状态：complete
+检查：worker 实例数=3（预期 3），聚合节点运行 1 次（预期 1）→ ✅
+
+==============================================================================
+场景：5 个城市  cities=['北京', '上海', '成都', '广州', '哈尔滨']
+节点执行轨迹（stream_mode='updates'）：
+  normalize_cities: 更新字段=['cities', 'errors']
+  fetch_city 实例#1: 自己这一路的结果城市=['北京']
+  fetch_city 实例#2: 自己这一路的结果城市=['上海']
+  fetch_city 实例#3: 自己这一路的结果城市=['成都']
+  fetch_city 实例#4: 自己这一路的结果城市=['广州']
+  fetch_city 实例#5: 自己这一路的结果城市=['哈尔滨']
+  aggregate_results（fan-in）: 更新字段=['status', 'summary', 'weather_by_city']
+最终 status = complete
+weather_by_city 的城市顺序 = ['北京', '上海', '成都', '广州', '哈尔滨']
+summary:
+  【并行天气采集汇总】
+  原始请求：查询5 个城市的天气
+  请求城市：北京、上海、成都、广州、哈尔滨
+  成功城市（5/5）：北京、上海、成都、广州、哈尔滨
+  主数据 weather_by_city（逐城）：
+  - 北京：晴，22℃，AQI 45，风速 9 km/h
+  - 上海：多云，20℃，AQI 55，风速 11 km/h
+  - 成都：阴，21℃，AQI 165，风速 4 km/h
+  - 广州：晴，33℃，AQI 55，风速 7 km/h
+  - 哈尔滨：晴，8℃，AQI 50，风速 10 km/h
+  整体状态：complete
+检查：worker 实例数=5（预期 5），聚合节点运行 1 次（预期 1）→ ✅
+
+总检查: ✅ 全部符合预期
+报告已写入: <PROJECT_ROOT>\M3_并行与动态路由\output\send_fanout_report.txt
+== exit code 0 ==

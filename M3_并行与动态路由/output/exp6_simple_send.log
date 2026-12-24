@@ -1,0 +1,12 @@
+== run M3 / exp6_simple_send.py (2026-12-23 18:26:59) ==
+输入: [{'name': '小明', 'age': 18}, {'name': '小红', 'age': 20}, {'name': '小刚', 'age': 22}]
+
+== stream_mode='updates'：逐个看每个 worker 返回了什么 ==
+  [1] grow_one -> {'results': [{'name': '小明', 'age': 19}]}
+  [2] grow_one -> {'results': [{'name': '小红', 'age': 21}]}
+  [3] grow_one -> {'results': [{'name': '小刚', 'age': 23}]}
+  [4] finish -> （无新字段：finish 只作汇合收尾）
+
+== invoke：最终 State ==
+最终 results: [{'name': '小明', 'age': 19}, {'name': '小红', 'age': 21}, {'name': '小刚', 'age': 23}]
+== exit code 0 ==

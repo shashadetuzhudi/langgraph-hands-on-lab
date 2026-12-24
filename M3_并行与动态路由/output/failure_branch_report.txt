@@ -1,0 +1,48 @@
+==============================================================================
+场景 1：部分成功 + 部分失败  cities=['北京', '故障城', '上海', '拉萨', '成都']
+节点执行轨迹（每个并行 worker 返回哪些通道）：
+  normalize_cities -> 字段 ['cities', 'errors']
+  fetch_city -> results=[北京 ok=True]
+  fetch_city -> errors=['故障城: 模拟天气源临时故障（故意设计的失败分支）']（未写 results）
+  fetch_city -> results=[上海 ok=True]
+  fetch_city -> errors=['拉萨: 没有「拉萨」的模拟天气数据']（未写 results）
+  fetch_city -> results=[成都 ok=True]
+  aggregate_results -> 字段 ['status', 'summary', 'weather_by_city']
+status = partial
+results（仅成功记录） = [('北京', True), ('上海', True), ('成都', True)]
+weather_by_city 主数据城市 = ['北京', '上海', '成都']
+errors = ['故障城: 模拟天气源临时故障（故意设计的失败分支）', '拉萨: 没有「拉萨」的模拟天气数据']
+summary:
+  【并行天气采集汇总】
+  原始请求：混合场景
+  请求城市：北京、故障城、上海、拉萨、成都
+  成功城市（3/5）：北京、上海、成都
+  主数据 weather_by_city（逐城）：
+  - 北京：晴，22℃，AQI 45，风速 9 km/h
+  - 上海：多云，20℃，AQI 55，风速 11 km/h
+  - 成都：阴，21℃，AQI 165，风速 4 km/h
+  失败/错误记录（只进 errors，不进入主数据）：拉萨: 没有「拉萨」的模拟天气数据；故障城: 模拟天气源临时故障（故意设计的失败分支）
+  整体状态：partial
+检查：部分失败时成功数据完整、失败只进 errors、主数据无失败/脏数据 → ✅
+
+==============================================================================
+场景 2：全部失败  cities=['故障城', '拉萨']
+节点执行轨迹（每个并行 worker 返回哪些通道）：
+  normalize_cities -> 字段 ['cities', 'errors']
+  fetch_city -> errors=['故障城: 模拟天气源临时故障（故意设计的失败分支）']（未写 results）
+  fetch_city -> errors=['拉萨: 没有「拉萨」的模拟天气数据']（未写 results）
+  aggregate_results -> 字段 ['status', 'summary', 'weather_by_city']
+status = failed
+results = []
+weather_by_city = {}
+errors = ['拉萨: 没有「拉萨」的模拟天气数据', '故障城: 模拟天气源临时故障（故意设计的失败分支）']
+summary:
+  【并行天气采集汇总】
+  原始请求：全部失败场景
+  请求城市：故障城、拉萨
+  成功城市（0/2）：无
+  失败/错误记录（只进 errors，不进入主数据）：拉萨: 没有「拉萨」的模拟天气数据；故障城: 模拟天气源临时故障（故意设计的失败分支）
+  整体状态：failed
+检查：全部失败时 status=failed、主数据为空、errors 有 2 条原因 → ✅
+
+总检查: ✅ 全部符合预期
