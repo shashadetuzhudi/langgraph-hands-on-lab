@@ -1,0 +1,24 @@
+== run M5 / exp1_cross_thread_preferences.py (2026-12-24 16:16:42) ==
+【alice-thread-1】用户明确设置偏好: {'default_city': '上海', 'acceptable_temp_c': [10, 28], 'likes_outdoor_running': True}
+  节点回复: 已记住 alice 的长期偏好（来源：用户明确陈述）。
+  写入的长期记录: {'default_city': '上海', 'acceptable_temp_c': [10, 28], 'likes_outdoor_running': True, 'source': 'user_explicit_message', 'updated_at': '2026-12-24T16:16:43+08:00', 'confirmation_status': 'confirmed_by_user'}
+
+【alice-thread-2（全新 thread）】读取长期偏好:
+  节点回复: alice 的长期偏好：默认城市 上海，可接受温度 [10, 28]，喜欢户外跑步=True。
+  retrieved: {'default_city': '上海', 'acceptable_temp_c': [10, 28], 'likes_outdoor_running': True, 'source': 'user_explicit_message', 'updated_at': '2026-12-24T16:16:43+08:00', 'confirmation_status': 'confirmed_by_user'}
+
+【bob-thread-1】不同用户读取:
+  节点回复: bob 暂无已确认的长期偏好。
+  retrieved: None
+
+Checkpointer 视角：
+  alice-thread-1 State keys: ['action', 'preference', 'reply', 'retrieved', 'user_id']
+  alice-thread-2 State keys: ['action', 'reply', 'retrieved', 'user_id']
+  → thread-2 的图 State 里没有 thread-1 的 preference 字段，却仍从 Store 读到了偏好。
+
+Store 直接查看 (alice, preferences)/profile:
+  namespace = ('alice', 'preferences') | key = profile
+  value = {'default_city': '上海', 'acceptable_temp_c': [10, 28], 'likes_outdoor_running': True, 'source': 'user_explicit_message', 'updated_at': '2026-12-24T16:16:43+08:00', 'confirmation_status': 'confirmed_by_user'}
+
+检查：新 thread 读回 alice 偏好 = ✅ | bob 读不到 = ✅ | 跨 thread 靠 Store 而非 checkpointer State = ✅
+== exit code 0 ==

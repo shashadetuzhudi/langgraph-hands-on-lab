@@ -1,0 +1,9 @@
+== run M5 / exp3_delete_preferences.py (2026-12-24 16:17:06) ==
+删除前读取: alice 的长期偏好：默认城市 杭州，可接受温度 [12, 26]，喜欢户外跑步=True。
+  Store item exists: True
+
+用户请求忘记偏好（delete_preferences）: 已删除 alice 的长期偏好。
+删除后读取: alice 暂无已确认的长期偏好。
+
+检查：删除前存在、删除后读取为空且 Store 记录消失 = ✅
+== exit code 0 ==

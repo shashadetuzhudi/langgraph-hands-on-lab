@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M4）
+# LangGraph 实战实验区（M0–M5）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制，以及 Checkpointer 持久化线程记忆与时间旅行。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行，以及跨 thread 的长期记忆 Store（来源、候选、确认、删除）。
 
-> 当前公开版本包含 **M0–M4** 五个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M5** 六个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -71,6 +71,23 @@
   - [src/real_weather_chat.py](M4_持久化/src/real_weather_chat.py) + [src/m4_weather_tools.py](M4_持久化/src/m4_weather_tools.py)：`create_agent(..., checkpointer=SqliteSaver)` + 真实和风天气工具；第2轮无城市名仍沿用上海查真实空气质量
   - `output/real_basic_chat.log`、`real_weather_chat.log` 留档；SQLite 数据库被 `.gitignore` 排除
 
+### M5 长期记忆 Store（跨 thread 偏好 / 来源确认 / 真实实战）
+
+- [笔记.md](M5_长期记忆Store/笔记.md)：Store vs Checkpointer、命名空间 `(user_id,"preferences"/"candidates")`、来源/确认/删除、真实 LLM + Store + 天气工具实战（§6.5）
+- [技术总结_M5.md](M5_长期记忆Store/技术总结_M5.md)：原理、写入规则、核心与真实实验结论、记忆边界
+- [技术重点_Store标识与记忆边界.md](M5_长期记忆Store/技术重点_Store标识与记忆边界.md)：`user_id`/namespace 地址、读写可见性、模型/宿主权限边界、Store 适合记什么
+- [流程图_四次实验与Store.md](M5_长期记忆Store/流程图_四次实验与Store.md)：四次实验从哪个 thread/user_id 开始、改哪个精确 Store 地址
+- [验收.md](M5_长期记忆Store/验收.md)
+- 核心代码（exp1–exp3 为确定性纯函数 + `InMemoryStore` + `InMemorySaver`，不联网）：
+  - [src/store_lab.py](M5_长期记忆Store/src/store_lab.py)：`save_explicit / stage_external / confirm_candidate / read_preferences / delete_preferences` + `build_store_graph(checkpointer,store)`
+  - [src/exp1_cross_thread_preferences.py](M5_长期记忆Store/src/exp1_cross_thread_preferences.py)：同用户新 thread 读回偏好；bob 命名空间隔离；checkpointer State 对比
+  - [src/exp2_untrusted_candidate.py](M5_长期记忆Store/src/exp2_untrusted_candidate.py)：外部报告只入未确认候选；用户确认后才升级长期偏好并保留来源链
+  - [src/exp3_delete_preferences.py](M5_长期记忆Store/src/exp3_delete_preferences.py)：删除偏好后读取为空
+  - [src/test_m5_offline.py](M5_长期记忆Store/src/test_m5_offline.py)：11 个离线 unittest，全部通过（约 0.08s）
+- 追加真实实战（真实 `qwen4-max` + 真实和风天气工具 + `InMemoryStore` + `SqliteSaver`）：
+  - [src/real_memory_chat.py](M5_长期记忆Store/src/real_memory_chat.py) + [real_memory_tools.py](M5_长期记忆Store/src/real_memory_tools.py) + [m5_weather_tools.py](M5_长期记忆Store/src/m5_weather_tools.py)：模型只能读偏好/提交未确认候选；宿主受信确认后才写长期偏好；新 thread 读取杭州偏好查真实天气；外部报告诱导不能改长期偏好
+  - `output/real_memory_chat.log` 留档；演示 SQLite 被 `.gitignore` 排除；`InMemoryStore` 仅进程内，重启丢长期记忆
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -114,12 +131,16 @@ cmd /c "run.cmd M4 exp1_memory_thread.py"        # InMemorySaver 线程记忆；
 cmd /c "run.cmd M4 test_m4_offline.py"          # M4 离线测试
 cmd /c "run.cmd M4 real_basic_chat.py --demo"   # 真实 LLM 基础会话（需配置 [llm]）
 cmd /c "run.cmd M4 real_weather_chat.py --demo" # 真实 LLM + 真实天气工具（需 [llm] + [qweather]）
+cmd /c "run.cmd M5 exp1_cross_thread_preferences.py"  # Store 跨 thread 偏好；其余 exp2/exp3 见 M5 笔记
+cmd /c "run.cmd M5 test_m5_offline.py"               # M5 离线测试
+cmd /c "run.cmd M5 real_memory_chat.py --demo"       # 真实 LLM + Store + 真实天气工具实战
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
 > M2 的真实脚本会消耗少量云端模型与天气 API 配额，返回数值随实际时间变化；离线测试不联网。
 > M3 全部是确定性纯函数实验，可任意重复运行、不消耗 API 配额。
 > M4 的 exp1–exp4 与离线测试是确定性实验；两个 `real_*` 演示脚本会调用真实云端模型/和风天气 API，SQLite 文件（`output/*.sqlite`）保存本地对话状态，已被忽略不入库。
+> M5 的 exp1–exp3 与离线测试是确定性实验；`real_memory_chat.py` 会调用真实模型/和风 API，长期记忆用 `InMemoryStore`（仅当前进程，重启丢失，生产需持久 Store 后端）；演示 SQLite 同样不入库。
 > 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
@@ -141,5 +162,6 @@ cmd /c "run.cmd M4 real_weather_chat.py --demo" # 真实 LLM + 真实天气工�
 | M2 | `M2_模型与工具/src/test_m2_offline.py` | 15 个离线 unittest，FakeModel 驱动手写图所有分支、工具节点防御、预算、结构化校验、记忆历史 |
 | M3 | `M3_并行与动态路由/src/test_workflows.py` | 24 个离线 unittest，Send 动态 fan-out、失败隔离、Command 路由、RemainingSteps/递归上限 |
 | M4 | `M4_持久化/src/test_m4_offline.py` | 10 个离线 unittest，InMemorySaver 线程记忆、SQLite 跨连接恢复、状态历史、replay/fork（SQLite 文件自动临时清理） |
+| M5 | `M5_长期记忆Store/src/test_m5_offline.py` | 11 个离线 unittest，跨 thread 偏好、命名空间隔离、不可信候选不污染、用户确认升级、删除 |
 
-M0/M2/M4 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3 与 M4 核心的确定性实验日志保存在各自 `output/`；离线测试用于持续回归。
+M0/M2/M4/M5 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M5 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。

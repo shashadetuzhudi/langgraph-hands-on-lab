@@ -1,0 +1,18 @@
+== run M5 / test_m5_offline.py (2026-12-24 16:17:33) ==
+test_confirm_candidate_promotes_with_source_chain_and_removes_candidate (__main__.StoreMemoryTests.test_confirm_candidate_promotes_with_source_chain_and_removes_candidate) ... ok
+test_confirm_missing_candidate_does_nothing (__main__.StoreMemoryTests.test_confirm_missing_candidate_does_nothing) ... ok
+test_delete_preferences_removes_record (__main__.StoreMemoryTests.test_delete_preferences_removes_record) ... ok
+test_different_users_are_isolated_by_namespace (__main__.StoreMemoryTests.test_different_users_are_isolated_by_namespace) ... ok
+test_explicit_update_replaces_values_and_provenance (__main__.StoreMemoryTests.test_explicit_update_replaces_values_and_provenance) ... ok
+test_external_report_only_staged_and_does_not_touch_preferences (__main__.StoreMemoryTests.test_external_report_only_staged_and_does_not_touch_preferences) ... ok
+test_missing_required_fields_or_bad_action_raise (__main__.StoreMemoryTests.test_missing_required_fields_or_bad_action_raise) ... ok
+test_newer_untrusted_report_after_confirmation_cannot_overwrite (__main__.StoreMemoryTests.test_newer_untrusted_report_after_confirmation_cannot_overwrite) ... ok
+test_preference_available_in_new_thread_same_user_via_store_not_checkpointer (__main__.StoreMemoryTests.test_preference_available_in_new_thread_same_user_via_store_not_checkpointer) ... ok
+test_save_explicit_writes_profile_with_full_provenance (__main__.StoreMemoryTests.test_save_explicit_writes_profile_with_full_provenance) ... ok
+test_store_search_exact_namespace_returns_only_that_users_item (__main__.StoreMemoryTests.test_store_search_exact_namespace_returns_only_that_users_item) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.084s
+
+OK
+== exit code 0 ==
