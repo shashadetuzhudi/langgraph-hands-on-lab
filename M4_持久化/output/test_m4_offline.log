@@ -1,0 +1,17 @@
+== run M4 / test_m4_offline.py (2026-12-24 14:30:05) ==
+test_different_threads_are_isolated (__main__.InMemoryThreadTests.test_different_threads_are_isolated) ... ok
+test_get_state_values_next_checkpoint_id (__main__.InMemoryThreadTests.test_get_state_values_next_checkpoint_id) ... ok
+test_new_inmemory_saver_cannot_recover_previous_state (__main__.InMemoryThreadTests.test_new_inmemory_saver_cannot_recover_previous_state) ... ok
+test_same_thread_remembers_and_counts_turns (__main__.InMemoryThreadTests.test_same_thread_remembers_and_counts_turns) ... ok
+test_unknown_thread_get_state_empty (__main__.InMemoryThreadTests.test_unknown_thread_get_state_empty) ... ok
+test_sqlite_get_state_history_available_after_reopen (__main__.SqlitePersistenceTests.test_sqlite_get_state_history_available_after_reopen) ... ok
+test_sqlite_persists_across_new_connection (__main__.SqlitePersistenceTests.test_sqlite_persists_across_new_connection) ... ok
+test_history_newest_first_and_has_intermediate_and_final (__main__.StateHistoryTests.test_history_newest_first_and_has_intermediate_and_final) ... ok
+test_fork_from_old_checkpoint_and_original_branch_remains (__main__.TimeTravelTests.test_fork_from_old_checkpoint_and_original_branch_remains) ... ok
+test_replay_reexecutes_downstream_and_side_effect_is_not_rolled_back (__main__.TimeTravelTests.test_replay_reexecutes_downstream_and_side_effect_is_not_rolled_back) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.113s
+
+OK
+== exit code 0 ==

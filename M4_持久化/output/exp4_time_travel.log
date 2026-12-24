@@ -1,0 +1,27 @@
+== run M4 / exp4_time_travel.py (2026-12-24 14:29:42) ==
+==============================================================================
+【1) 重放 replay】thread=replay-demo
+首次完整运行 state: {'n': 2, 'log': ['one:n=1', 'two:n=2']}
+首次运行后外部副作用日志: ['one', 'two']
+选中旧 checkpoint: step = 1 | next = ('two',) | values = {'n': 1, 'log': ['one:n=1']}
+invoke(None, old.config) 重放结果: {'n': 2, 'log': ['one:n=1', 'two:n=2']}
+重放后外部副作用日志: ['one', 'two', 'two'] （two 出现次数 = 2 ）
+重放后线程最新快照: {'n': 2, 'log': ['one:n=1', 'two:n=2']}
+说明：one 没有再执行（没有新增 one），但 two 被重新执行了一次 → 外部文件多了一行；
+      State 的 log 是从旧点重新长出来的，所以看起来仍只有一条 two；外部副作用却不会回滚。
+
+==============================================================================
+【2) 分叉 fork】thread=fork-demo
+首次完整运行 state: {'n': 2, 'log': ['one:n=1', 'two:n=2']}
+首次运行后外部副作用日志: ['one', 'two']
+选中旧 checkpoint: step = 1 | next = ('two',) | values = {'n': 1, 'log': ['one:n=1']}
+update_state(old.config, {'log': ['手动修改：来自 fork']}) 产生的新快照:
+  values = {'n': 1, 'log': ['one:n=1', '手动修改：来自 fork']} | next = ('two',)
+  fork checkpoint_id = 1f1ff636-8196-65ae-8002-7f227da215a9
+从 fork 快照继续 invoke(None, fork_cfg) 结果: {'n': 2, 'log': ['one:n=1', '手动修改：来自 fork', 'two:n=2']}
+fork 后线程最新快照: {'n': 2, 'log': ['one:n=1', '手动修改：来自 fork', 'two:n=2']}
+原分支最终快照是否仍在历史里且未被改写: {'n': 2, 'log': ['one:n=1', 'two:n=2']}
+fork 运行后外部副作用日志: ['one', 'two', 'two']
+
+检查：replay 重跑下游且外部副作用不回滚 = ✅ | fork 从旧快照开分支、原分支仍可查 = ✅
+== exit code 0 ==

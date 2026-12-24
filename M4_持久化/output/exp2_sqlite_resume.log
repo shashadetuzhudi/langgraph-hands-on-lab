@@ -1,0 +1,19 @@
+== run M4 / exp2_sqlite_resume.py (2026-12-24 14:29:04) ==
+[进程 B pid=24796] 打开已有 SQLite: M4_持久化/output/m4_chat.sqlite
+
+恢复后、未调用时的 get_state(THREAD_A):
+  turns: 1
+  messages: ['HumanMessage: 你好，我叫小明。请记住我。', 'AIMessage: 第 1 轮收到「你好，我叫小明。请记住我。」。这是本线程的第一句话。']
+
+新进程里继续 THREAD_A 第 2 轮: turns = 2
+  messages: ['HumanMessage: 你好，我叫小明。请记住我。', 'AIMessage: 第 1 轮收到「你好，我叫小明。请记住我。」。这是本线程的第一句话。', 'HumanMessage: 我叫什么？', "AIMessage: 第 2 轮收到「我叫什么？」。我记得这个线程之前说过：['你好，我叫小明。请记住我。']"]
+
+同一个数据库里换 THREAD_B: turns = 1
+  messages: ['HumanMessage: 你好，另一个人', 'AIMessage: 第 1 轮收到「你好，另一个人」。这是本线程的第一句话。']
+
+== 对照：新进程里新建 InMemorySaver（不是同一个内存对象）==
+fresh InMemorySaver get_state(THREAD_A).values: {}
+fresh InMemorySaver 同 thread 调一次: turns = 1 | messages = ['HumanMessage: 我叫什么？', 'AIMessage: 第 1 轮收到「我叫什么？」。这是本线程的第一句话。']
+
+检查：SQLite 跨进程记得上一轮 = ✅ | 同库不同 thread 隔离 = ✅ | 新进程 InMemorySaver 丢失旧状态 = ✅
+== exit code 0 ==

@@ -1,0 +1,32 @@
+== run M4 / exp1_memory_thread.py (2026-12-24 14:28:37) ==
+== 同一个 thread_id = user-a，连续两轮，每轮只传新 HumanMessage ==
+
+第 1 轮返回: turns = 1
+  messages: ['HumanMessage: 你好，我叫小明', 'AIMessage: 第 1 轮收到「你好，我叫小明」。这是本线程的第一句话。']
+
+第 2 轮返回: turns = 2
+  messages: ['HumanMessage: 你好，我叫小明', 'AIMessage: 第 1 轮收到「你好，我叫小明」。这是本线程的第一句话。', 'HumanMessage: 我叫什么？', "AIMessage: 第 2 轮收到「我叫什么？」。我记得这个线程之前说过：['你好，我叫小明']"]
+  第 2 轮回复是否引用第 1 轮: True
+
+[user-a 两轮后] get_state(cfg):
+  turns: 2
+  messages: ['HumanMessage: 你好，我叫小明', 'AIMessage: 第 1 轮收到「你好，我叫小明」。这是本线程的第一句话。', 'HumanMessage: 我叫什么？', "AIMessage: 第 2 轮收到「我叫什么？」。我记得这个线程之前说过：['你好，我叫小明']"]
+  next（下一步待执行节点）: ()
+  metadata(step/source): 4 loop
+  checkpoint_id: 1f1ff634-5a5b-621c-8004-fe528f376f19
+
+== 换一个 thread_id = user-b ==
+user-b 第 1 轮 turns = 1
+  messages: ['HumanMessage: 你好呀', 'AIMessage: 第 1 轮收到「你好呀」。这是本线程的第一句话。']
+  user-b 是否看到 user-a 的历史: False
+
+[user-b 一轮后] get_state(cfg):
+  turns: 1
+  messages: ['HumanMessage: 你好呀', 'AIMessage: 第 1 轮收到「你好呀」。这是本线程的第一句话。']
+  next（下一步待执行节点）: ()
+  metadata(step/source): 1 loop
+  checkpoint_id: 1f1ff634-5a62-66f5-8001-4a93b14e9aeb
+
+检查：同 thread 自动记得上一轮 = ✅ | 不同 thread 完全隔离 = ✅
+说明：InMemorySaver 只存在于当前 Python 进程内存里；进程退出/换新 saver 即丢失。
+== exit code 0 ==

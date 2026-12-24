@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M3）
+# LangGraph 实战实验区（M0–M4）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制，以及 Checkpointer 持久化线程记忆与时间旅行。
 
-> 当前公开版本包含 **M0–M3** 四个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M4** 五个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -53,6 +53,24 @@
   - [src/test_workflows.py](M3_并行与动态路由/src/test_workflows.py)：24 个离线 unittest，全部通过（约 0.04s）
   - `output/`：实验日志、报告、3 张 Mermaid 图（Send / Command / Loop）
 
+### M4 持久化与短期记忆（Checkpointer）
+
+- [笔记.md](M4_持久化/笔记.md)：Checkpointer 概念、`InMemorySaver`、SQLite 跨进程恢复、`get_state/history`、replay/fork 与外部副作用，以及两个真实 LLM 接入版本
+- [技术总结_M4.md](M4_持久化/技术总结_M4.md)：章节体系化总结
+- [技术重点_create_agent与cfg.md](M4_持久化/技术重点_create_agent与cfg.md)：专题讲清 `create_agent` 封装了什么/没封装什么、`cfg` 中 `thread_id`/`checkpoint_id` 如何标识与隔离会话
+- [验收.md](M4_持久化/验收.md)
+- 核心代码（exp1–exp4 为确定性纯函数/假聊天图，不联网）：
+  - [src/memory_graph.py](M4_持久化/src/memory_graph.py)：共享 `messages(add_messages)+turns` 假聊天图
+  - [src/exp1_memory_thread.py](M4_持久化/src/exp1_memory_thread.py)：`InMemorySaver` 同 thread 多轮/不同 thread 隔离/`get_state`
+  - [src/exp2_sqlite_write.py](M4_持久化/src/exp2_sqlite_write.py) → [src/exp2_sqlite_resume.py](M4_持久化/src/exp2_sqlite_resume.py)：SQLite 跨独立进程写入→恢复继续；对照新 `InMemorySaver` 丢失
+  - [src/exp3_state_history.py](M4_持久化/src/exp3_state_history.py)：`get_state_history`（两轮 6 个快照，最新在前）
+  - [src/exp4_time_travel.py](M4_持久化/src/exp4_time_travel.py)：旧 checkpoint replay/fork；外部假副作用不回滚
+  - [src/test_m4_offline.py](M4_持久化/src/test_m4_offline.py)：10 个离线 unittest，全部通过（约 0.11s）
+- 追加的真实 LLM 接入（SQLite checkpointer，每轮只传新 `HumanMessage`）：
+  - [src/real_basic_chat.py](M4_持久化/src/real_basic_chat.py)：真实 `qwen4-max` 无工具会话，第2轮记得姓名/颜色
+  - [src/real_weather_chat.py](M4_持久化/src/real_weather_chat.py) + [src/m4_weather_tools.py](M4_持久化/src/m4_weather_tools.py)：`create_agent(..., checkpointer=SqliteSaver)` + 真实和风天气工具；第2轮无城市名仍沿用上海查真实空气质量
+  - `output/real_basic_chat.log`、`real_weather_chat.log` 留档；SQLite 数据库被 `.gitignore` 排除
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -92,11 +110,16 @@ cmd /c "run.cmd M2 test_m2_offline.py"
 cmd /c "run.cmd M3 exp1_send_dynamic_fanout.py"  # Send 动态 fan-out；其余正式/极简实验见 M3 笔记
 cmd /c "run.cmd M3 exp6_simple_send.py"          # 极简版：三个人年龄各 +1
 cmd /c "run.cmd M3 test_workflows.py"            # M3 离线测试
+cmd /c "run.cmd M4 exp1_memory_thread.py"        # InMemorySaver 线程记忆；其余 exp2–exp4 见 M4 笔记
+cmd /c "run.cmd M4 test_m4_offline.py"          # M4 离线测试
+cmd /c "run.cmd M4 real_basic_chat.py --demo"   # 真实 LLM 基础会话（需配置 [llm]）
+cmd /c "run.cmd M4 real_weather_chat.py --demo" # 真实 LLM + 真实天气工具（需 [llm] + [qweather]）
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
 > M2 的真实脚本会消耗少量云端模型与天气 API 配额，返回数值随实际时间变化；离线测试不联网。
 > M3 全部是确定性纯函数实验，可任意重复运行、不消耗 API 配额。
+> M4 的 exp1–exp4 与离线测试是确定性实验；两个 `real_*` 演示脚本会调用真实云端模型/和风天气 API，SQLite 文件（`output/*.sqlite`）保存本地对话状态，已被忽略不入库。
 > 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
@@ -117,5 +140,6 @@ cmd /c "run.cmd M3 test_workflows.py"            # M3 离线测试
 | M1 | `M1_纯函数图/src/test_pipeline.py` | 25 个离线 unittest，纯函数流水线、reducer、并行写冲突、分支路由 |
 | M2 | `M2_模型与工具/src/test_m2_offline.py` | 15 个离线 unittest，FakeModel 驱动手写图所有分支、工具节点防御、预算、结构化校验、记忆历史 |
 | M3 | `M3_并行与动态路由/src/test_workflows.py` | 24 个离线 unittest，Send 动态 fan-out、失败隔离、Command 路由、RemainingSteps/递归上限 |
+| M4 | `M4_持久化/src/test_m4_offline.py` | 10 个离线 unittest，InMemorySaver 线程记忆、SQLite 跨连接恢复、状态历史、replay/fork（SQLite 文件自动临时清理） |
 
-M0/M2 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3 的确定性实验日志保存在其 `output/`；离线测试用于持续回归。
+M0/M2/M4 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3 与 M4 核心的确定性实验日志保存在各自 `output/`；离线测试用于持续回归。

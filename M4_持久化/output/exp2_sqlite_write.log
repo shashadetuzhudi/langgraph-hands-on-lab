@@ -1,0 +1,8 @@
+== run M4 / exp2_sqlite_write.py (2026-12-24 14:29:02) ==
+[进程 A pid=41140] 写入 SQLite: M4_持久化/output/m4_chat.sqlite
+第 1 轮 turns: 1
+messages: ['HumanMessage: 你好，我叫小明。请记住我。', 'AIMessage: 第 1 轮收到「你好，我叫小明。请记住我。」。这是本线程的第一句话。']
+已保存 checkpoint_id: 1f1ff635-0559-6fd1-8001-f942159cb728
+进程 A 结束；SQLite 文件保存于 M4_持久化/output/m4_chat.sqlite
+下一步：新开一个 Python 进程运行 exp2_sqlite_resume.py
+== exit code 0 ==
