@@ -1,0 +1,55 @@
+== run M6 / exp1_pause_resume_approve_reject.py (2026-12-24 18:15:20) ==
+==============================================================================
+【1) 暂停：approval_gate 里 interrupt() 把具体待审批内容返回给调用方；此时零外发】
+invoke 返回 __interrupt__ 条数: 1
+interrupt payload:
+  type: email_approval_request
+  to: demo-self@example.test
+  subject: 晨报：上海今日天气与跑步提示
+  body: 上海今日有阵雨，气温约 8℃，出门建议带伞并注意保暖。
+  cities: ['上海']
+  sources: ['M6 离线演示：假天气摘要（非实时 API）']
+  draft_hash: e67025ff4bc5aef11380256f2c7b8f7f5ca810a510ffc53a34aa432cbc1a63ca
+  idempotency_key: mail-e67025ff4bc5aef1
+snapshot.next: ('approval_gate',) | snapshot.interrupts 数: 1
+快照 status: pending_approval | audit: ['draft_created hash=e67025ff4bc5 idempotency_key=mail-e67025ff4bc5aef1']
+暂停时 outbox 记录数: 0
+
+==============================================================================
+【2) 批准恢复：Command(resume={'action':'approve','approved_by':'alice','draft_hash':当前草稿哈希})】
+恢复后 status/decision/sent/approved_by/sent_log_id: {'status': 'sent', 'decision': 'approve', 'sent': True, 'approved_by': 'alice', 'sent_log_id': 'mail-e67025ff4bc5aef1'}
+恢复后 audit: ['draft_created hash=e67025ff4bc5 idempotency_key=mail-e67025ff4bc5aef1', 'approval_granted by=alice hash=e67025ff4bc5 at=2026-12-24T18:15:21+08:00', 'send_attempted via fake_sender key=mail-e67025ff4bc5aef1 at=2026-12-24T18:15:21+08:00']
+outbox 记录数: 1
+审计记录关键字段:
+  idempotency_key: mail-e67025ff4bc5aef1
+  to: demo-self@example.test
+  subject: 晨报：上海今日天气与跑步提示
+  draft_hash: e67025ff4bc5aef11380256f2c7b8f7f5ca810a510ffc53a34aa432cbc1a63ca
+  approved_hash: e67025ff4bc5aef11380256f2c7b8f7f5ca810a510ffc53a34aa432cbc1a63ca
+  approved_by: alice
+  approved_at: 2026-12-24T18:15:21+08:00
+  sent_at: 2026-12-24T18:15:21+08:00
+  sender: fake_local_jsonl_sender
+完成后 get_state next: () | sent: True
+
+==============================================================================
+【3) 拒绝恢复：Command(resume={'action':'reject','rejected_by':'alice','reason':'正文数据不对'}) → 零外发】
+拒绝后 status/decision/reason/rejected_by/sent: {'status': 'rejected', 'decision': 'reject', 'reason': '正文数据不对', 'rejected_by': 'alice', 'sent': False}
+拒绝后 audit: ['draft_created hash=e448b422e620 idempotency_key=mail-e448b422e62018c3', 'approval_rejected by=alice reason=正文数据不对 at=2026-12-24T18:15:21+08:00', 'no_send finalized reason=正文数据不对']
+outbox 记录数: 1 → 1
+
+==============================================================================
+【4) 坏恢复值：resume 传字符串（不是约定 dict）→ 安全按拒绝处理，零外发】
+坏恢复值后 status/decision/reason/sent: {'status': 'rejected', 'decision': 'reject', 'reason': 'invalid_resume_format', 'sent': False}
+
+==============================================================================
+【5) 旧/错哈希批准：恢复值里的 draft_hash 与当前草稿不一致 → draft_hash_mismatch，零外发】
+错哈希后 status/decision/reason/sent: {'status': 'rejected', 'decision': 'reject', 'reason': 'draft_hash_mismatch', 'sent': False}
+
+检查：
+  暂停返回具体 payload、next=('approval_gate',)、零外发 = ✅
+  批准后发送一次、审计含 approved_by/hash/时间 = ✅
+  拒绝分支零外发（outbox 未增加）=  ✅
+  坏恢复值安全拒绝 = ✅ | 旧/错哈希批准安全拒绝 = ✅
+  全部结束 outbox 仍只有批准的那 1 封 = ✅
+== exit code 0 ==

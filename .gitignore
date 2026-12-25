@@ -19,3 +19,8 @@ config.toml
 *.sqlite-shm
 logs/
 *.sqlite-journal
+
+# M6 真实邮件演练/真实发送的本地产物（含邮箱地址/正文，绝不入库）
+*.eml
+**/output/local_mail_outbox/
+**/output/real_mail_audit.jsonl

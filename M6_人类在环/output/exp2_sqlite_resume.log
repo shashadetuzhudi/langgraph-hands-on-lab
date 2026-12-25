@@ -1,0 +1,20 @@
+== run M6 / exp2_sqlite_resume.py (2026-12-24 18:15:37) ==
+[进程 B pid=36304] 打开已有 SQLite: output/m6_mail_cross.sqlite
+恢复后、未 resume 时 snapshot:
+  status: pending_approval | next: ('approval_gate',) | interrupts 数: 1
+  sent: None | outbox 记录数: 0
+恢复出的待审批内容（与进程 A 暂停时的同一草稿）:
+  to: demo-self@example.test
+  subject: 晨报：上海今日天气与跑步提示（跨进程审批）
+  body: 上海今日有阵雨，气温约 8℃，体感湿冷，出门建议带伞并注意保暖。
+  draft_hash: 09cccf476cf854ec91b9f1acb131173f6861de6427532cd5c2852b1084abcc83
+  idempotency_key: mail-09cccf476cf854ec
+
+批准恢复后:
+  status/decision/sent/approved_by: {'status': 'sent', 'decision': 'approve', 'sent': True, 'approved_by': 'alice'}
+  outbox 记录数: 0 → 1
+  审计记录: approved_by= alice | approved_hash= 09cccf476cf854ec91b9f1acb131173f6861de6427532cd5c2852b1084abcc83 | approved_at= 2026-12-24T18:15:38+08:00 | sent_at= 2026-12-24T18:15:38+08:00
+  完成后 next: () | sent: True
+
+检查：新进程恢复同一草稿、批准后仅假发送一次、审计含批准人/哈希/时间 = ✅
+== exit code 0 ==

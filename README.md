@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M5）
+# LangGraph 实战实验区（M0–M6）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行，以及跨 thread 的长期记忆 Store（来源、候选、确认、删除）。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store，以及 interrupt 人工审批/拒绝/跨进程恢复（含真实天气邮件审批与极小 `add` 工具审批）。
 
-> 当前公开版本包含 **M0–M5** 六个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M6** 七个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -88,6 +88,25 @@
   - [src/real_memory_chat.py](M5_长期记忆Store/src/real_memory_chat.py) + [real_memory_tools.py](M5_长期记忆Store/src/real_memory_tools.py) + [m5_weather_tools.py](M5_长期记忆Store/src/m5_weather_tools.py)：模型只能读偏好/提交未确认候选；宿主受信确认后才写长期偏好；新 thread 读取杭州偏好查真实天气；外部报告诱导不能改长期偏好
   - `output/real_memory_chat.log` 留档；演示 SQLite 被 `.gitignore` 排除；`InMemoryStore` 仅进程内，重启丢长期记忆
 
+### M6 人类在环（interrupt / 审批 / 拒绝 / 跨进程恢复）
+
+- [笔记.md](M6_人类在环/笔记.md)：手写审批图 exp1–3、真实 LLM+天气邮件审批、持久 y/n/A 策略与 `/调整审批策略`、真实 SMTP 实测、极简单文件 `add` 示例
+- [技术总结_M6.md](M6_人类在环/技术总结_M6.md)：interrupt/Command(resume)/checkpointer 原理、三层实现、真实 SMTP 与测试结果
+- [技术重点_interrupt与审批协议.md](M6_人类在环/技术重点_interrupt与审批协议.md)：暂停捕获、节点/工具重入、恢复协议、哈希/篡改/错 thread/重复保护、工具 JSON 与模型幻觉边界
+- [真实邮件chat_框架与调用流程.md](M6_人类在环/真实邮件chat_框架与调用流程.md)：真实版组件图与时序，解释工具内 `interrupt` 如何接 `agent.invoke(Command(resume=...))`
+- [验收.md](M6_人类在环/验收.md)
+- 核心代码（手写 StateGraph + 本地假邮件 outbox；确定性离线）：
+  - [src/mail_lab.py](M6_人类在环/src/mail_lab.py)：`draft_email`、`approval_gate`（`interrupt(payload)`）、`route_after_approval`、假 `send_email`、`report_rejected`、`build_mail_graph(checkpointer,outbox_path)`、`canonical_draft_hash`
+  - [src/exp1_pause_resume_approve_reject.py](M6_人类在环/src/exp1_pause_resume_approve_reject.py)：InMemorySaver 暂停/批准/拒绝/坏恢复值/错哈希
+  - [src/exp2_sqlite_pause.py](M6_人类在环/src/exp2_sqlite_pause.py) → [src/exp2_sqlite_resume.py](M6_人类在环/src/exp2_sqlite_resume.py)：SqliteSaver 暂停→进程退出→新进程恢复同一草稿并批准
+  - [src/exp3_tamper_duplicate_wrong_thread.py](M6_人类在环/src/exp3_tamper_duplicate_wrong_thread.py)：update_state 篡改草稿/错 thread/重复批准
+  - [src/test_m6_offline.py](M6_人类在环/src/test_m6_offline.py)：11 个离线 unittest，全部通过（约 0.12s）
+- 真实接入（使用本地 `config.toml` 的 `[llm]`/`[qweather]`，真实邮件用 gitignored `[email]`，未入库）：
+  - [src/real_mail_chat.py](M6_人类在环/src/real_mail_chat.py) + [real_mail_tools.py](M6_人类在环/src/real_mail_tools.py) + [approval_policy.py](M6_人类在环/src/approval_policy.py) + [real_email_sender.py](M6_人类在环/src/real_email_sender.py)：真实模型+真实天气+邮件工具内 `interrupt`；`y/n/A`、`/调整审批策略`、持久策略；支持 `--local-sender` 演练；真实 SMTP_SSL 实测外发成功
+  - [src/real_add_approval_chat.py](M6_人类在环/src/real_add_approval_chat.py)：单文件极小示例：真实模型+唯一工具 `add(a,b)`+工具内 `interrupt` 权限审批 `y/n`
+  - [src/test_real_mail_offline.py](M6_人类在环/src/test_real_mail_offline.py)：11 个离线测试（策略/SMTP mock/本地 eml/工具策略分支），全部通过（约 0.21s）
+  - `output/`：核心日志、真实邮件演练/真实发送审计（含个人邮箱地址的审计、`.eml`、真实邮件 SQLite 均被 `.gitignore` 排除，不入库）
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -134,6 +153,12 @@ cmd /c "run.cmd M4 real_weather_chat.py --demo" # 真实 LLM + 真实天气工�
 cmd /c "run.cmd M5 exp1_cross_thread_preferences.py"  # Store 跨 thread 偏好；其余 exp2/exp3 见 M5 笔记
 cmd /c "run.cmd M5 test_m5_offline.py"               # M5 离线测试
 cmd /c "run.cmd M5 real_memory_chat.py --demo"       # 真实 LLM + Store + 真实天气工具实战
+cmd /c "run.cmd M6 exp1_pause_resume_approve_reject.py"  # 核心 interrupt 审批/拒绝/坏值；其余 exp2/exp3 见 M6 笔记
+cmd /c "run.cmd M6 test_m6_offline.py"                    # M6 核心离线测试
+cmd /c "run.cmd M6 test_real_mail_offline.py"             # M6 真实邮件扩展离线测试
+cmd /c "run.cmd M6 real_add_approval_chat.py"             # 单文件真实 LLM + add 工具权限审批
+cmd /c "run.cmd M6 real_mail_chat.py --local-sender"      # 真实 LLM+天气邮件审批演练（不真实外发）
+cmd /c "run.cmd M6 real_mail_chat.py --user alice"        # 真实 SMTP 发到自己的邮箱（需本地 [email] 配置）
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
@@ -141,6 +166,7 @@ cmd /c "run.cmd M5 real_memory_chat.py --demo"       # 真实 LLM + Store + 真�
 > M3 全部是确定性纯函数实验，可任意重复运行、不消耗 API 配额。
 > M4 的 exp1–exp4 与离线测试是确定性实验；两个 `real_*` 演示脚本会调用真实云端模型/和风天气 API，SQLite 文件（`output/*.sqlite`）保存本地对话状态，已被忽略不入库。
 > M5 的 exp1–exp3 与离线测试是确定性实验；`real_memory_chat.py` 会调用真实模型/和风 API，长期记忆用 `InMemoryStore`（仅当前进程，重启丢失，生产需持久 Store 后端）；演示 SQLite 同样不入库。
+> M6 的核心 exp1–3 与两个离线测试不联网/不需要模型 key；`real_add_approval_chat.py`、`real_mail_chat.py` 会调用真实云端 LLM/天气工具；真实发件需在本地 gitignored `config.toml` 填 `[email]`（`config.example.toml` 有通用模板），真实邮箱地址/授权码/含地址审计绝不入库。
 > 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
@@ -150,7 +176,7 @@ cmd /c "run.cmd M5 real_memory_chat.py --demo"       # 真实 LLM + Store + 真�
 - 真实配置只放本地 `config.toml`，**已被 `.gitignore` 排除**；仓库只保留无真实值的 `config.example.toml`。
 - 仓库中的日志、笔记与结果均为脱敏版本：模型端点/本地绝对路径用占位符表示，凭据统一显示为 `<REDACTED>`。
 - 不要把自己的 `config.toml`、`.venv/` 或 IDE 目录提交到版本库。
-- M2 的三个天气工具全部是只读 GET 查询；真实邮箱、写操作或支付类工具不在本仓库范围内。
+- M2 的三个天气工具与 M6 的真实天气工具全部是只读 GET 查询；M6 真实邮件 chat 仅向本地 gitignored `[email]` 配置的本人邮箱发送（真实地址/授权码/含地址审计不写入文档或仓库）；其他写操作或支付类工具不在本仓库范围内。
 
 ---
 
@@ -163,5 +189,6 @@ cmd /c "run.cmd M5 real_memory_chat.py --demo"       # 真实 LLM + Store + 真�
 | M3 | `M3_并行与动态路由/src/test_workflows.py` | 24 个离线 unittest，Send 动态 fan-out、失败隔离、Command 路由、RemainingSteps/递归上限 |
 | M4 | `M4_持久化/src/test_m4_offline.py` | 10 个离线 unittest，InMemorySaver 线程记忆、SQLite 跨连接恢复、状态历史、replay/fork（SQLite 文件自动临时清理） |
 | M5 | `M5_长期记忆Store/src/test_m5_offline.py` | 11 个离线 unittest，跨 thread 偏好、命名空间隔离、不可信候选不污染、用户确认升级、删除 |
+| M6 | `M6_人类在环/src/test_m6_offline.py` + `test_real_mail_offline.py` | 22 个离线 unittest：interrupt 暂停/恢复/拒绝/坏值/篡改/错 thread/重复、SQLite 重开；审批策略持久化、SMTP mock、本地 `.eml`、工具策略 |
 
-M0/M2/M4/M5 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M5 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。
+M0/M2/M4/M5/M6 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M6 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。

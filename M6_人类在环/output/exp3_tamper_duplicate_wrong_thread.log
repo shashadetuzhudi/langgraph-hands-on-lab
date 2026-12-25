@@ -1,0 +1,27 @@
+== run M6 / exp3_tamper_duplicate_wrong_thread.py (2026-12-24 18:16:00) ==
+==============================================================================
+【1) 暂停后草稿 body 被 update_state 修改，再用旧 draft_hash 批准】
+暂停时原始正文: 这是审批人看到的原始正文。
+旧草稿哈希: df359134e88a6ec2ffae908da491d72a9be2ef17ff8ab4687d9bf763c1eb3443
+update_state 后正文: 这是被偷偷篡改后的正文。 | 存储的 draft_hash: df359134e88a6ec2ffae908da491d72a9be2ef17ff8ab4687d9bf763c1eb3443
+update_state 返回的新 checkpoint cfg: 1f1ff830-4f2d-6563-8002-679e5daea071
+旧哈希批准结果 status/decision/reason/sent: {'status': 'rejected', 'decision': 'reject', 'reason': 'draft_modified_after_draft', 'sent': False}
+outbox 记录数: 0
+
+==============================================================================
+【2) 原批准发给 thread=m.orig；错把 resume 发给 thread=m.other】
+错 thread 恢复前 get_state(m.other): values = {} | next = ()
+把 resume 发给 m.other 后 m.other 的 status: pending_approval | 返回 __interrupt__ 数: 1
+outbox 记录数: 0 → 0
+原 thread m.orig 仍: status = pending_approval | next = ('approval_gate',) | interrupts 数 = 1
+
+==============================================================================
+【3) 正常批准发送一次后，再重复一次相同 resume】
+第一次批准: status/sent = sent / True | outbox: 0 → 1
+第二次重复: status/sent = sent / True | outbox: 1 → 1
+
+检查：
+  篡改后旧哈希批准被拒（draft_modified_after_draft，零发送） = ✅
+  错 thread 恢复不触碰原 thread、不产生外发 = ✅
+  重复批准不产生第二封（outbox 仅 +1） = ✅
+== exit code 0 ==

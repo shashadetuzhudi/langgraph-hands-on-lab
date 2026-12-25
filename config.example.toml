@@ -16,3 +16,16 @@ api_key = "<your-qweather-api-key>"
 api_host = "https://<your-dedicated-api-host>"
 timeout = 15.0
 trust_env = false
+
+[email]
+# M6 真实邮件 chat（real_mail_chat.py）使用：SMTP 发件配置。
+# password 是邮箱的 SMTP 授权码（不是登录密码）；不要提交 config.toml。
+smtp_host = "smtp.example.com"
+smtp_port = 465
+use_ssl = true
+use_starttls = false
+from_addr = "<your-email@example.com>"
+to_addr = "<your-email@example.com>"   # 收件人固定为它；可省略/留空则默认发给 from_addr 自己
+password = "<your-email-smtp-auth-code>"
+timeout = 30
+sender_name = "LangGraph Weather Mail Bot"

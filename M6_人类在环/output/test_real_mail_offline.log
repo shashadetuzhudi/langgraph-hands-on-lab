@@ -1,0 +1,18 @@
+== run M6 / test_real_mail_offline.py (2026-12-25 10:05:55) ==
+test_example_config_placeholders_are_rejected (__main__.EmailConfigAndSenderTests.test_example_config_placeholders_are_rejected) ... ok
+test_local_file_sender_writes_eml (__main__.EmailConfigAndSenderTests.test_local_file_sender_writes_eml) ... ok
+test_smtp_failure_returns_ok_false_without_password (__main__.EmailConfigAndSenderTests.test_smtp_failure_returns_ok_false_without_password) ... ok
+test_smtp_sender_builds_message_and_uses_configured_recipient (__main__.EmailConfigAndSenderTests.test_smtp_sender_builds_message_and_uses_configured_recipient) ... ok
+test_valid_config_parses_and_to_defaults_from (__main__.EmailConfigAndSenderTests.test_valid_config_parses_and_to_defaults_from) ... ok
+test_always_approve_policy_sends_without_interrupt_and_audits (__main__.EmailToolPolicyTests.test_always_approve_policy_sends_without_interrupt_and_audits) ... ok
+test_always_reject_policy_does_not_send (__main__.EmailToolPolicyTests.test_always_reject_policy_does_not_send) ... ok
+test_ask_approval_choice_maps_inputs (__main__.EmailToolPolicyTests.test_ask_approval_choice_maps_inputs) ... ok
+test_invalid_empty_draft_returns_invalid_draft (__main__.EmailToolPolicyTests.test_invalid_empty_draft_returns_invalid_draft) ... ok
+test_default_is_ask_and_persists_across_instances (__main__.PolicyStoreTests.test_default_is_ask_and_persists_across_instances) ... ok
+test_invalid_policy_raises_and_aliases_normalize (__main__.PolicyStoreTests.test_invalid_policy_raises_and_aliases_normalize) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.215s
+
+OK
+== exit code 0 ==
