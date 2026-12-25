@@ -1,0 +1,18 @@
+== run M7 / exp3_idempotent_retry.py (2026-12-25 14:26:26) ==
+==============================================================================
+网关模拟：第一次 send 已在账本提交后抛 response lost；RetryPolicy(max_attempts=2) 自动重跑节点
+
+【1) 非幂等网关（错误示范）】idempotent=False lose_first_response=True
+  节点调用轨迹: ['call#1', 'call#2'] | 调用次数: 2 | 网关 send 调用次数: 2
+  最终 State.status: sent | gateway_result: {'ok': True, 'delivery_key': 'mail-demo-6f2a1c9b4e8d7a30', 'ledger_id': 2, 'duplicate_request': False, 'transport': 'fake_gateway_sqlite'}
+  账本记录数（按 delivery_key）: 2 | ledger_ids: [1, 2]
+
+【2) 幂等网关（delivery_key 去重）】idempotent=True lose_first_response=True
+  节点调用轨迹: ['call#1', 'call#2'] | 调用次数: 2 | 网关 send 调用次数: 2
+  最终 State.status: sent | gateway_result: {'ok': True, 'delivery_key': 'mail-demo-6f2a1c9b4e8d7a30', 'ledger_id': 1, 'duplicate_request': True, 'transport': 'fake_gateway_sqlite'}
+  账本记录数（按 delivery_key）: 1 | ledger_ids: [1]
+
+==============================================================================
+检查：非幂等重试真的重复发了两条（账本2条） = ✅
+      幂等重试账本只 1 条（duplicate_request=True，实际只发一次） = ✅
+== exit code 0 ==

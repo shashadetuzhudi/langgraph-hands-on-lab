@@ -1,0 +1,14 @@
+== run M7 / exp1_retry_transient_permanent.py (2026-12-25 14:26:02) ==
+==============================================================================
+【1) 可重试错误：前两次 TransientError，第三次成功；RetryPolicy(max_attempts=3)】
+节点调用轨迹: ['attempt#1', 'attempt#2', 'attempt#3'] | 调用次数: 3
+最终 State: {'city': '上海', 'weather': '晴，20℃（第三次尝试成功）', 'attempts_seen': 3}
+耗时约: 0.024s
+
+==============================================================================
+【2) 永久错误：PermanentError 不在 retry_on=TransientError 内 → 不重试】
+节点调用轨迹: ['attempt#1'] | 调用次数: 1
+捕获异常: PermanentError | 模拟 401 无权限 / 参数非法（不可重试）
+
+检查：可重试错误 3 次尝试后成功 = ✅ | 永久错误仅尝试 1 次不重试 = ✅
+== exit code 0 ==

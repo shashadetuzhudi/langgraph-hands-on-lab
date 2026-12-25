@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M6）
+# LangGraph 实战实验区（M0–M7）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store，以及 interrupt 人工审批/拒绝/跨进程恢复（含真实天气邮件审批与极小 `add` 工具审批）。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store、interrupt 人工审批/拒绝/跨进程恢复，以及重试、超时降级、幂等账本与 unknown 对账（M7 可靠性）。
 
-> 当前公开版本包含 **M0–M6** 七个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M7** 八个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -107,6 +107,25 @@
   - [src/test_real_mail_offline.py](M6_人类在环/src/test_real_mail_offline.py)：11 个离线测试（策略/SMTP mock/本地 eml/工具策略分支），全部通过（约 0.21s）
   - `output/`：核心日志、真实邮件演练/真实发送审计（含个人邮箱地址的审计、`.eml`、真实邮件 SQLite 均被 `.gitignore` 排除，不入库）
 
+### M7 可靠性（重试 / 超时降级 / 幂等账本 / unknown 对账）
+
+- [笔记.md](M7_可靠性/笔记.md)：RetryPolicy、timeout/error_handler、幂等网关账本、unknown 对账、真实单文件示例
+- [技术总结_M7.md](M7_可靠性/技术总结_M7.md)：章节体系化总结
+- [技术重点_重试幂等与unknown.md](M7_可靠性/技术重点_重试幂等与unknown.md)：节点/工具重试语义、`max_attempts` vs `max_retries`、空异常类匹配、幂等键时机、unknown 与 failed 等
+- [真实add可靠chat_调用流程.md](M7_可靠性/真实add可靠chat_调用流程.md)：`ToolRetryMiddleware` + SQLite 幂等账本的调用流程图
+- [验收.md](M7_可靠性/验收.md)
+- 核心离线代码（确定性本地函数 + SQLite 假网关账本，不联网/无 key）：
+  - [src/gateway.py](M7_可靠性/src/gateway.py)：`FakeMailGateway`（幂等/非幂等发送账本、`GatewayResponseLost`、`lookup`）
+  - [src/exp1_retry_transient_permanent.py](M7_可靠性/src/exp1_retry_transient_permanent.py)：暂时错误重试3次成功 / 永久错误不重试
+  - [src/exp2_timeout_fallback.py](M7_可靠性/src/exp2_timeout_fallback.py)：异步节点 timeout + `error_handler` 降级
+  - [src/exp3_idempotent_retry.py](M7_可靠性/src/exp3_idempotent_retry.py)：非幂等重试账本2条 vs 幂等网关账本1条
+  - [src/exp4_reconcile_unknown.py](M7_可靠性/src/exp4_reconcile_unknown.py)：响应丢失→unknown→lookup 查账→sent/not_sent_confirmed
+  - [src/test_m7_offline.py](M7_可靠性/src/test_m7_offline.py)：9 个离线 unittest，全部通过（约 0.18s）
+- 真实模型单文件示例（需本地 `[llm]`/`[qweather]`，不入库）：
+  - [src/real_add_reliability_chat.py](M7_可靠性/src/real_add_reliability_chat.py)：真实 qwen4-max + `add(a,b)` + `ToolRetryMiddleware` + SQLite `add_ledger`（含幂等模拟）；`--demo` 自动演示超时重试与 `/幂等测试` 逻辑
+  - [src/real_add_retry_simple.py](M7_可靠性/src/real_add_retry_simple.py)：极简纯 add 重试（`FAIL_LEFT=2`，无数据库/幂等）
+  - [src/real_weather_retry_simple.py](M7_可靠性/src/real_weather_retry_simple.py)：真实 qwen4-max + 真实和风天气工具 + `time.sleep(0.05)` 模拟超时重试
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -159,6 +178,11 @@ cmd /c "run.cmd M6 test_real_mail_offline.py"             # M6 真实邮件扩�
 cmd /c "run.cmd M6 real_add_approval_chat.py"             # 单文件真实 LLM + add 工具权限审批
 cmd /c "run.cmd M6 real_mail_chat.py --local-sender"      # 真实 LLM+天气邮件审批演练（不真实外发）
 cmd /c "run.cmd M6 real_mail_chat.py --user alice"        # 真实 SMTP 发到自己的邮箱（需本地 [email] 配置）
+cmd /c "run.cmd M7 exp1_retry_transient_permanent.py"     # 暂时错误重试/永久错误不重试；exp2–4 见 M7 笔记
+cmd /c "run.cmd M7 test_m7_offline.py"                    # M7 核心离线测试
+cmd /c "run.cmd M7 real_add_reliability_chat.py --demo"   # 真实 LLM + add + 超时重试 + SQLite 幂等自检
+cmd /c "run.cmd M7 real_add_retry_simple.py --demo"       # 极简真实 LLM + add + FAIL_LEFT=2 模拟超时重试
+cmd /c "run.cmd M7 real_weather_retry_simple.py --demo"   # 真实 LLM + 真实天气 + time.sleep 模拟超时重试
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
@@ -167,6 +191,7 @@ cmd /c "run.cmd M6 real_mail_chat.py --user alice"        # 真实 SMTP 发到�
 > M4 的 exp1–exp4 与离线测试是确定性实验；两个 `real_*` 演示脚本会调用真实云端模型/和风天气 API，SQLite 文件（`output/*.sqlite`）保存本地对话状态，已被忽略不入库。
 > M5 的 exp1–exp3 与离线测试是确定性实验；`real_memory_chat.py` 会调用真实模型/和风 API，长期记忆用 `InMemoryStore`（仅当前进程，重启丢失，生产需持久 Store 后端）；演示 SQLite 同样不入库。
 > M6 的核心 exp1–3 与两个离线测试不联网/不需要模型 key；`real_add_approval_chat.py`、`real_mail_chat.py` 会调用真实云端 LLM/天气工具；真实发件需在本地 gitignored `config.toml` 填 `[email]`（`config.example.toml` 有通用模板），真实邮箱地址/授权码/含地址审计绝不入库。
+> M7 的 exp1–4 与 `test_m7_offline.py` 全部离线、不联网/无 key；三个 `real_*` 单文件示例会调用真实模型/天气 API，属于演示/集成脚本，`FAIL_LEFT`/SQLite 账本为本地示例，SQLite 文件均不入库。
 > 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
@@ -190,5 +215,6 @@ cmd /c "run.cmd M6 real_mail_chat.py --user alice"        # 真实 SMTP 发到�
 | M4 | `M4_持久化/src/test_m4_offline.py` | 10 个离线 unittest，InMemorySaver 线程记忆、SQLite 跨连接恢复、状态历史、replay/fork（SQLite 文件自动临时清理） |
 | M5 | `M5_长期记忆Store/src/test_m5_offline.py` | 11 个离线 unittest，跨 thread 偏好、命名空间隔离、不可信候选不污染、用户确认升级、删除 |
 | M6 | `M6_人类在环/src/test_m6_offline.py` + `test_real_mail_offline.py` | 22 个离线 unittest：interrupt 暂停/恢复/拒绝/坏值/篡改/错 thread/重复、SQLite 重开；审批策略持久化、SMTP mock、本地 `.eml`、工具策略 |
+| M7 | `M7_可靠性/src/test_m7_offline.py` | 9 个离线 unittest：RetryPolicy 暂时/永久/耗尽、async timeout 降级、非幂等重复/幂等去重/跨实例持久账本、unknown found/not_found |
 
-M0/M2/M4/M5/M6 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M6 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。
+M0/M2/M4/M5/M6/M7 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M7 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。

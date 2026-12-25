@@ -1,0 +1,7 @@
+== run M7 / real_add_retry_simple.py (2026-12-25 15:34:38) ==
+用户> 请用 add 工具计算 123 + 456。
+[add] 模拟暂时超时（FAIL_LEFT 剩余: 1）
+[add] 模拟暂时超时（FAIL_LEFT 剩余: 0）
+[add] 成功: 123 + 456 = 579
+助手> 123 + 456 = 579。
+== exit code 0 ==

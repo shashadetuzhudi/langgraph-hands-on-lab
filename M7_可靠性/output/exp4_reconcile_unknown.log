@@ -1,0 +1,13 @@
+== run M7 / exp4_reconcile_unknown.py (2026-12-25 14:26:38) ==
+==============================================================================
+send_once 收到 GatewayResponseLost → 本地标 unknown；reconcile 只读网关账本
+节点调用轨迹: ['send_once']
+网关 send 调用次数: 1 | lookup 查到的记录数: 1
+最终 State:
+  status: sent
+  error: GatewayResponseLost: delivery_key=mail-reconcile-8a4d2e1f9c7b6033 committed but response lost (ledger_id=1)
+  resolution: gateway_lookup_found
+  sent_record: {'ledger_id': 1, 'delivery_key': 'mail-reconcile-8a4d2e1f9c7b6033', 'subject': 'M7 unknown 对账测试', 'body': '账本已有则不要盲重发。', 'sent_at': '2026-12-25T14:26:39+08:00'}
+账本记录: [{'ledger_id': 1, 'delivery_key': 'mail-reconcile-8a4d2e1f9c7b6033', 'subject': 'M7 unknown 对账测试', 'body': '账本已有则不要盲重发。', 'sent_at': '2026-12-25T14:26:39+08:00'}]
+检查：不盲重发（send 只 1 次）、查账确认已发送并收敛为 sent = ✅
+== exit code 0 ==

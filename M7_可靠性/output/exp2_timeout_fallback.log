@@ -1,0 +1,7 @@
+== run M7 / exp2_timeout_fallback.py (2026-12-25 14:26:12) ==
+==============================================================================
+异步 slow_weather: sleep 0.2s；timeout=0.05s；error_handler 降级
+最终 State: {'city': '上海', 'status': 'degraded', 'weather': '降级：天气服务超时，暂用缓存/稍后重试提示', 'error_type': 'NodeTimeoutError'}
+耗时约: 0.064s（明显小于 0.2s，超时生效）
+检查：慢请求被 timeout 截断、error_handler 降级返回 = ✅
+== exit code 0 ==
