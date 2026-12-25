@@ -1,0 +1,18 @@
+== run M8 / exp3_fault_trace.py (2026-12-25 16:40:17) ==
+==============================================================================
+【流式 updates 轨迹】
+  fetching -> {'weather': '上海：阵雨，8℃，湿度95%'}
+  buggy_judge -> {'verdict': '适合户外跑步'}
+
+【本地 JSONL 节点输入/输出】 fault_trace_events.jsonl
+  {"ts": "2026-12-25T16:40:18+08:00", "event": "node_io", "node": "fetching", "input": {"city": "上海"}, "output": {"weather": "上海：阵雨，8℃，湿度95%"}}
+  {"ts": "2026-12-25T16:40:18+08:00", "event": "node_io", "node": "buggy_judge", "input": {"weather": "上海：阵雨，8℃，湿度95%"}, "output": {"verdict": "适合户外跑步"}}
+
+【故障定位】
+  不一致节点: buggy_judge
+  输入(上游 weather): {'weather': '上海：阵雨，8℃，湿度95%'}
+  输出(本节点 verdict): {'verdict': '适合户外跑步'}
+  预期: 阵雨/8℃/湿度95% → 应走 '不适合户外跑步 / indoor'，但输出 '适合户外跑步' → 故障在 buggy_judge
+
+检查：用 updates + JSONL 节点 I/O 成功定位到 buggy_judge = ✅
+== exit code 0 ==

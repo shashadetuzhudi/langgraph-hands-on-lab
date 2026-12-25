@@ -1,0 +1,41 @@
+== run M8 / analyze_weather_logs.py (2026-12-25 16:59:31) ==
+================================================================================================
+测试集 30 条 | 期望 30 条 | 实际日志 30 条
+  provincial_capital   total=10 tool_match=10 answer_complete=10 passed=10
+  prefecture_city      total=10 tool_match=10 answer_complete=10 passed=10
+  county_city          total=10 tool_match=10 answer_complete=10 passed=10
+  总体: tool_match=30/30 | answer_complete=30/30 | passed=30/30 | failed=0
+------------------------------------------------------------------------------------------------
+✅ TC01 省会/直辖市   北京   tool_call=1 
+✅ TC02 省会/直辖市   上海   tool_call=1 
+✅ TC03 省会/直辖市   广州   tool_call=1 
+✅ TC04 省会/直辖市   成都   tool_call=1 
+✅ TC05 省会/直辖市   杭州   tool_call=1 
+✅ TC06 省会/直辖市   武汉   tool_call=1 
+✅ TC07 省会/直辖市   西安   tool_call=1 
+✅ TC08 省会/直辖市   南京   tool_call=1 
+✅ TC09 省会/直辖市   沈阳   tool_call=1 
+✅ TC10 省会/直辖市   昆明   tool_call=1 
+✅ TC11 地级市      苏州   tool_call=1 
+✅ TC12 地级市      无锡   tool_call=1 
+✅ TC13 地级市      佛山   tool_call=1 
+✅ TC14 地级市      东莞   tool_call=1 
+✅ TC15 地级市      青岛   tool_call=1 
+✅ TC16 地级市      大连   tool_call=1 
+✅ TC17 地级市      厦门   tool_call=1 
+✅ TC18 地级市      宁波   tool_call=1 
+✅ TC19 地级市      温州   tool_call=1 
+✅ TC20 地级市      桂林   tool_call=1 
+✅ TC21 县级市/县    昆山   tool_call=1 
+✅ TC22 县级市/县    义乌   tool_call=1 
+✅ TC23 县级市/县    晋江   tool_call=1 
+✅ TC24 县级市/县    慈溪   tool_call=1 
+✅ TC25 县级市/县    常熟   tool_call=1 
+✅ TC26 县级市/县    江阴   tool_call=1 
+✅ TC27 县级市/县    瑞安   tool_call=1 
+✅ TC28 县级市/县    乐清   tool_call=1 
+✅ TC29 县级市/县    南安   tool_call=1 
+✅ TC30 县级市/县    宁乡   tool_call=1 
+
+报告已写入: <PROJECT_ROOT>\M8_流式测试与可观测\output\weather_eval_report.json
+== exit code 0 ==

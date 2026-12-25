@@ -1,0 +1,1803 @@
+{
+  "summary": {
+    "total_cases": 30,
+    "actual_records": 30,
+    "missing_actual": [],
+    "tool_match_count": 30,
+    "answer_complete_count": 30,
+    "passed_count": 30,
+    "failed_count": 0,
+    "by_tier": {
+      "provincial_capital": {
+        "total": 10,
+        "tool_match": 10,
+        "answer_complete": 10,
+        "passed": 10
+      },
+      "prefecture_city": {
+        "total": 10,
+        "tool_match": 10,
+        "answer_complete": 10,
+        "passed": 10
+      },
+      "county_city": {
+        "total": 10,
+        "tool_match": 10,
+        "answer_complete": 10,
+        "passed": 10
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "TC01",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "北京",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "北京"
+          },
+          "id": "call_b65e92ef54db4c41b442ecc8"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "北京",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -11,
+        "temp_max_c": -4,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "北京",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -11,
+        "temp_max_c": -4,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.985,
+      "assistant_answer": "北京今日天气预报（数据来自工具查询）：\n\n- 城市：北京\n- 日期：2026-12-25\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-11℃\n- 最高气温：-4℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC02",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "上海",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "上海"
+          },
+          "id": "call_7e9884c1967345f6ac23e494"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "上海",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "上海",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.219,
+      "assistant_answer": "上海今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：多云\n- 最低气温：0℃\n- 最高气温：8℃\n- 降水量：0mm\n- 白天风向：西北风\n- 白天风力：1-3级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC03",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "广州",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "广州"
+          },
+          "id": "call_1049ddd9ebfd4f11a89d1f30"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "广州",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 7,
+        "temp_max_c": 13,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "广州",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 7,
+        "temp_max_c": 13,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.448,
+      "assistant_answer": "广州今天天气预报如下：\n\n- 城市：广州\n- 日期：2026-12-25\n- 白天天气：阵雨\n- 夜间天气：多云\n- 最低气温：7℃\n- 最高气温：13℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：3-4 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC04",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "成都",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "成都"
+          },
+          "id": "call_cfcaa5306c9348e19c321aba"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "成都",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": 2,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "成都",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": 2,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.507,
+      "assistant_answer": "成都今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：2℃\n- 最高气温：11℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC05",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "杭州",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "杭州"
+          },
+          "id": "call_75cfaa69799f4eb4855be5f4"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "杭州",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": 0,
+        "temp_max_c": 9,
+        "precip_mm": 1.5,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "杭州",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": 0,
+        "temp_max_c": 9,
+        "precip_mm": 1.5,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.846,
+      "assistant_answer": "杭州今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：晴\n- 最低气温：0℃\n- 最高气温：9℃\n- 降水量：1.5mm\n- 白天风向：北风\n- 白天风力：1-3级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC06",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "武汉",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "武汉"
+          },
+          "id": "call_2f1b593618784f8cb5ec59d8"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "武汉",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 9,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "武汉",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 9,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.584,
+      "assistant_answer": "武汉今天天气预报如下（数据来自工具查询）：\n\n- 日期：2026-12-25\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-3℃\n- 最高气温：9℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC07",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "西安",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "西安"
+          },
+          "id": "call_21cace101d184aa5b80d4d00"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "西安",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": -2,
+        "temp_max_c": 4,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "西安",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": -2,
+        "temp_max_c": 4,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.488,
+      "assistant_answer": "西安今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：晴\n- 最低气温：-2℃\n- 最高气温：4℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC08",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "南京",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "南京"
+          },
+          "id": "call_5546ccc12b7046beb68d054f"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "南京",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -4,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "南京",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -4,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.423,
+      "assistant_answer": "南京今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-4℃\n- 最高气温：7℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：3-4 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC09",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "沈阳",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "沈阳"
+          },
+          "id": "call_b9fc4e42605f408187ed416c"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "沈阳",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": -23,
+        "temp_max_c": -13,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "沈阳",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": -23,
+        "temp_max_c": -13,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.55,
+      "assistant_answer": "沈阳今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：晴\n- 最低气温：-23℃\n- 最高气温：-13℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：3-4 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC10",
+      "tier": "provincial_capital",
+      "tier_label": "省会/直辖市",
+      "city": "昆明",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "昆明"
+          },
+          "id": "call_626f36901ce84c91ae3ec18f"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "昆明",
+        "date": "2026-12-25",
+        "day_condition": "阴",
+        "night_condition": "阴",
+        "temp_min_c": 4,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "东风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "昆明",
+        "date": "2026-12-25",
+        "day_condition": "阴",
+        "night_condition": "阴",
+        "temp_min_c": 4,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "东风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.839,
+      "assistant_answer": "昆明今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：阴\n- 夜间天气：阴\n- 最低气温：4℃\n- 最高气温：11℃\n- 降水量：0 mm\n- 白天风向：东风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC11",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "苏州",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "苏州"
+          },
+          "id": "call_1d3a8fdde0954962b5604477"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "苏州",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "苏州",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 5.034,
+      "assistant_answer": "苏州今天天气预报如下：\n\n- **日期**：2026-12-25\n- **白天天气**：晴\n- **夜间天气**：晴\n- **最低气温**：-3℃\n- **最高气温**：7℃\n- **降水量**：0 mm\n- **白天风向**：西北风\n- **白天风力**：1-3 级\n- **数据来源**：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC12",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "无锡",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "无锡"
+          },
+          "id": "call_6786ec2f60cf401dba0cdac0"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "无锡",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -4,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "无锡",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -4,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.115,
+      "assistant_answer": "无锡今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-4℃\n- 最高气温：8℃\n- 降水量：0 mm\n- 白天风向：西北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC13",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "佛山",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "佛山"
+          },
+          "id": "call_1f911cf816e84a618752ef2f"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "佛山",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 7,
+        "temp_max_c": 12,
+        "precip_mm": 0.6,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "佛山",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 7,
+        "temp_max_c": 12,
+        "precip_mm": 0.6,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.964,
+      "assistant_answer": "佛山今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：阵雨\n- 夜间天气：多云\n- 最低气温：7℃\n- 最高气温：12℃\n- 降水量：0.6mm\n- 白天风向：北风\n- 白天风力：3-4级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC14",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "东莞",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "东莞"
+          },
+          "id": "call_7cf60bbe02c042829fdcee9b"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "东莞",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 8,
+        "temp_max_c": 14,
+        "precip_mm": 0.4,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "东莞",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 8,
+        "temp_max_c": 14,
+        "precip_mm": 0.4,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.936,
+      "assistant_answer": "东莞今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：阵雨\n- 夜间天气：多云\n- 最低气温：8℃\n- 最高气温：14℃\n- 降水量：0.4mm\n- 白天风向：北风\n- 白天风力：3-4级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC15",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "青岛",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "青岛"
+          },
+          "id": "call_e0024a920f0b426fb0681930"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "青岛",
+        "date": "2026-12-25",
+        "day_condition": "小雪",
+        "night_condition": "多云",
+        "temp_min_c": -5,
+        "temp_max_c": 1,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "4-5",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "青岛",
+        "date": "2026-12-25",
+        "day_condition": "小雪",
+        "night_condition": "多云",
+        "temp_min_c": -5,
+        "temp_max_c": 1,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "4-5",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.682,
+      "assistant_answer": "青岛今天天气预报如下：\n\n- 城市：青岛\n- 日期：2026-12-25\n- 白天天气：小雪\n- 夜间天气：多云\n- 最低气温：-5℃\n- 最高气温：1℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：4-5 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC16",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "大连",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "大连"
+          },
+          "id": "call_8ec1f79a756d4dd385bc780c"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "大连",
+        "date": "2026-12-25",
+        "day_condition": "阵雪",
+        "night_condition": "多云",
+        "temp_min_c": -12,
+        "temp_max_c": -8,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "4-5",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "大连",
+        "date": "2026-12-25",
+        "day_condition": "阵雪",
+        "night_condition": "多云",
+        "temp_min_c": -12,
+        "temp_max_c": -8,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "4-5",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.662,
+      "assistant_answer": "大连今天天气预报如下：\n\n- 城市：大连\n- 日期：2026-12-25\n- 白天天气：阵雪\n- 夜间天气：多云\n- 最低气温：-12℃\n- 最高气温：-8℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：4-5 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC17",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "厦门",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "厦门"
+          },
+          "id": "call_e44438639e9c429786ada292"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "厦门",
+        "date": "2026-12-25",
+        "day_condition": "小雨",
+        "night_condition": "阴",
+        "temp_min_c": 10,
+        "temp_max_c": 20,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "厦门",
+        "date": "2026-12-25",
+        "day_condition": "小雨",
+        "night_condition": "阴",
+        "temp_min_c": 10,
+        "temp_max_c": 20,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.769,
+      "assistant_answer": "厦门今天天气预报如下：\n\n- 城市：厦门\n- 日期：2026-12-25\n- 白天天气：小雨\n- 夜间天气：阴\n- 最低气温：10℃\n- 最高气温：20℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC18",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "宁波",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "宁波"
+          },
+          "id": "call_8288a87c8ecf4fa19ea692e7"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "宁波",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 1,
+        "temp_max_c": 9,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "宁波",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 1,
+        "temp_max_c": 9,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.557,
+      "assistant_answer": "宁波今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：多云\n- 最低气温：1℃\n- 最高气温：9℃\n- 降水量：0 mm\n- 白天风向：西北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC19",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "温州",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "温州"
+          },
+          "id": "call_fbcef8da9e6c4b17a32128fa"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "温州",
+        "date": "2026-12-25",
+        "day_condition": "阴",
+        "night_condition": "阴",
+        "temp_min_c": 3,
+        "temp_max_c": 12,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "温州",
+        "date": "2026-12-25",
+        "day_condition": "阴",
+        "night_condition": "阴",
+        "temp_min_c": 3,
+        "temp_max_c": 12,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.461,
+      "assistant_answer": "温州今天天气预报如下：\n\n- 城市：温州\n- 日期：2026-12-25\n- 白天天气：阴\n- 夜间天气：阴\n- 最低气温：3℃\n- 最高气温：12℃\n- 降水量：0 mm\n- 白天风向：西北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC20",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "桂林",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "桂林"
+          },
+          "id": "call_52ac710c8a614734a477a9d6"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "桂林",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 3,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "桂林",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 3,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "3-4",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.316,
+      "assistant_answer": "桂林今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：多云\n- 最低气温：3℃\n- 最高气温：11℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：3-4级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC21",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "昆山",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "昆山"
+          },
+          "id": "call_41a67d5da1f5444290c6755f"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "昆山",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "昆山",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.283,
+      "assistant_answer": "昆山今天天气预报如下：\n\n- **日期**：2026-12-25\n- **白天天气**：晴\n- **夜间天气**：晴\n- **最低气温**：-3℃\n- **最高气温**：8℃\n- **降水量**：0 mm\n- **白天风向**：西北风\n- **白天风力**：1-3 级\n- **数据来源**：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC22",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "义乌",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "义乌"
+          },
+          "id": "call_0d1ce17d641542a3ad5b476b"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "义乌",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "义乌",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.517,
+      "assistant_answer": "义乌今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：阵雨\n- 夜间天气：多云\n- 最低气温：0℃\n- 最高气温：11℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC23",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "晋江",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "晋江"
+          },
+          "id": "call_6616fdfb72ea4e4d9e4a5912"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "晋江",
+        "date": "2026-12-25",
+        "day_condition": "小雨",
+        "night_condition": "阴",
+        "temp_min_c": 10,
+        "temp_max_c": 19,
+        "precip_mm": 2.8,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "晋江",
+        "date": "2026-12-25",
+        "day_condition": "小雨",
+        "night_condition": "阴",
+        "temp_min_c": 10,
+        "temp_max_c": 19,
+        "precip_mm": 2.8,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.581,
+      "assistant_answer": "晋江今天天气预报如下：\n\n- **日期**：2026-12-25\n- **白天天气**：小雨\n- **夜间天气**：阴\n- **最低气温**：10℃\n- **最高气温**：19℃\n- **降水量**：2.8mm\n- **白天风向**：北风\n- **白天风力**：1-3级\n- **数据来源**：QWeather /v7/weather/3d\n\n今天有小雨，出门建议携带雨具。"
+    },
+    {
+      "id": "TC24",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "慈溪",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "慈溪"
+          },
+          "id": "call_556c470969c94a2e8e56ce63"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "慈溪",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": 0,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "慈溪",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": 0,
+        "temp_max_c": 8,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.455,
+      "assistant_answer": "慈溪今天天气预报如下：\n\n- **日期**：2026-12-25\n- **白天天气**：多云\n- **夜间天气**：晴\n- **最低气温**：0℃\n- **最高气温**：8℃\n- **降水量**：0 mm\n- **白天风向**：西北风\n- **白天风力**：1-3 级\n- **数据来源**：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC25",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "常熟",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "常熟"
+          },
+          "id": "call_0089be1807124880b86e03db"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "常熟",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "常熟",
+        "date": "2026-12-25",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -3,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.537,
+      "assistant_answer": "常熟今天天气预报如下：\n\n- 城市：常熟\n- 日期：2026-12-25\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-3℃\n- 最高气温：7℃\n- 降水量：0mm\n- 白天风向：西北风\n- 白天风力：1-3级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC26",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "江阴",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "江阴"
+          },
+          "id": "call_7d565aad27434a279bd31266"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "江阴",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": -4,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "江阴",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "晴",
+        "temp_min_c": -4,
+        "temp_max_c": 7,
+        "precip_mm": 0,
+        "wind_dir_day": "西北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.493,
+      "assistant_answer": "江阴今天天气预报如下：\n\n- **日期**：2026-12-25\n- **白天天气**：多云\n- **夜间天气**：晴\n- **最低气温**：-4℃\n- **最高气温**：7℃\n- **降水量**：0 mm\n- **白天风向**：西北风\n- **白天风力**：1-3 级\n- **数据来源**：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC27",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "瑞安",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "瑞安"
+          },
+          "id": "call_b7f82672fe1540d3b4b97e18"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "瑞安",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "阴",
+        "temp_min_c": 3,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "瑞安",
+        "date": "2026-12-25",
+        "day_condition": "阵雨",
+        "night_condition": "阴",
+        "temp_min_c": 3,
+        "temp_max_c": 11,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.125,
+      "assistant_answer": "瑞安今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：阵雨\n- 夜间天气：阴\n- 最低气温：3℃\n- 最高气温：11℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC28",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "乐清",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "乐清"
+          },
+          "id": "call_f684bedff699440a8dbbf51e"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "乐清",
+        "date": "2026-12-25",
+        "day_condition": "阴",
+        "night_condition": "阴",
+        "temp_min_c": 3,
+        "temp_max_c": 12,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "乐清",
+        "date": "2026-12-25",
+        "day_condition": "阴",
+        "night_condition": "阴",
+        "temp_min_c": 3,
+        "temp_max_c": 12,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.736,
+      "assistant_answer": "乐清今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：阴\n- 夜间天气：阴\n- 最低气温：3℃\n- 最高气温：12℃\n- 降水量：0 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC29",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "南安",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "南安"
+          },
+          "id": "call_39e8e1c9b1624af09c4677af"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "南安",
+        "date": "2026-12-25",
+        "day_condition": "小雨",
+        "night_condition": "阴",
+        "temp_min_c": 9,
+        "temp_max_c": 19,
+        "precip_mm": 0.6,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "南安",
+        "date": "2026-12-25",
+        "day_condition": "小雨",
+        "night_condition": "阴",
+        "temp_min_c": 9,
+        "temp_max_c": 19,
+        "precip_mm": 0.6,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 3.303,
+      "assistant_answer": "南安今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：小雨\n- 夜间天气：阴\n- 最低气温：9℃\n- 最高气温：19℃\n- 降水量：0.6 mm\n- 白天风向：北风\n- 白天风力：1-3 级\n- 数据来源：QWeather /v7/weather/3d"
+    },
+    {
+      "id": "TC30",
+      "tier": "county_city",
+      "tier_label": "县级市/县",
+      "city": "宁乡",
+      "tool_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
+            "city": "宁乡"
+          },
+          "id": "call_fc14a8f51aaa401585f0277f"
+        }
+      ],
+      "tool_match_expected": true,
+      "mismatch_fields": [],
+      "expected": {
+        "city": "宁乡",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 9,
+        "precip_mm": 0,
+        "wind_dir_day": "西风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_tool_result": {
+        "city": "宁乡",
+        "date": "2026-12-25",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 9,
+        "precip_mm": 0,
+        "wind_dir_day": "西风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "answer_checks": {
+        "city": true,
+        "date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "source": true
+      },
+      "answer_missing": [],
+      "answer_complete": true,
+      "passed": true,
+      "error": null,
+      "elapsed_sec": 4.775,
+      "assistant_answer": "宁乡今天天气预报如下：\n\n- 日期：2026-12-25\n- 白天天气：多云\n- 夜间天气：多云\n- 最低气温：0℃\n- 最高气温：9℃\n- 降水量：0mm\n- 白天风向：西风\n- 白天风力：1-3级\n- 数据来源：QWeather /v7/weather/3d"
+    }
+  ]
+}

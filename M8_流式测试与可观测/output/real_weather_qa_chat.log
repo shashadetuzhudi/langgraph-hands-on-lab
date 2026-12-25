@@ -1,0 +1,34 @@
+== run M8 / real_weather_qa_chat.py (2026-12-25 16:57:26) ==
+== M8 真实天气问答测试：30 条用例；实际结果写入 weather_chat_actual.jsonl ==
+TC01 省会/直辖市 北京 OK 4.985s error=None
+TC02 省会/直辖市 上海 OK 3.219s error=None
+TC03 省会/直辖市 广州 OK 3.448s error=None
+TC04 省会/直辖市 成都 OK 3.507s error=None
+TC05 省会/直辖市 杭州 OK 3.846s error=None
+TC06 省会/直辖市 武汉 OK 3.584s error=None
+TC07 省会/直辖市 西安 OK 3.488s error=None
+TC08 省会/直辖市 南京 OK 3.423s error=None
+TC09 省会/直辖市 沈阳 OK 3.55s error=None
+TC10 省会/直辖市 昆明 OK 4.839s error=None
+TC11 地级市 苏州 OK 5.034s error=None
+TC12 地级市 无锡 OK 4.115s error=None
+TC13 地级市 佛山 OK 3.964s error=None
+TC14 地级市 东莞 OK 4.936s error=None
+TC15 地级市 青岛 OK 3.682s error=None
+TC16 地级市 大连 OK 3.662s error=None
+TC17 地级市 厦门 OK 3.769s error=None
+TC18 地级市 宁波 OK 3.557s error=None
+TC19 地级市 温州 OK 3.461s error=None
+TC20 地级市 桂林 OK 4.316s error=None
+TC21 县级市/县 昆山 OK 4.283s error=None
+TC22 县级市/县 义乌 OK 3.517s error=None
+TC23 县级市/县 晋江 OK 3.581s error=None
+TC24 县级市/县 慈溪 OK 4.455s error=None
+TC25 县级市/县 常熟 OK 3.537s error=None
+TC26 县级市/县 江阴 OK 3.493s error=None
+TC27 县级市/县 瑞安 OK 4.125s error=None
+TC28 县级市/县 乐清 OK 3.736s error=None
+TC29 县级市/县 南安 OK 3.303s error=None
+TC30 县级市/县 宁乡 OK 4.775s error=None
+完成，实际结果记录数: 30 | 文件: <PROJECT_ROOT>\M8_流式测试与可观测\output\weather_chat_actual.jsonl
+== exit code 0 ==

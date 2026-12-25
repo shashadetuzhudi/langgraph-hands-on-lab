@@ -17,3 +17,6 @@ requests==2.34.2
 
 # ---- M4 持久化与短期记忆 ----
 langgraph-checkpoint-sqlite==3.2.0
+
+# ---- M8 流式、测试与可观测性 ----
+pytest==9.0.2

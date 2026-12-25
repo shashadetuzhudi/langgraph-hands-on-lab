@@ -1,0 +1,3 @@
+{"ts": "2026-12-25T16:44:12+08:00", "event": "node_io", "node": "fetching", "input": {"city": "上海"}, "output": {"weather": "上海：阵雨，8℃，湿度95%"}}
+{"ts": "2026-12-25T16:44:12+08:00", "event": "node_io", "node": "buggy_judge", "input": {"weather": "上海：阵雨，8℃，湿度95%"}, "output": {"verdict": "适合户外跑步"}}
+{"ts": "2026-12-25T16:44:12+08:00", "event": "trace_fault_found", "node": "buggy_judge", "expected": "indoor", "actual": "outdoor"}

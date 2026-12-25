@@ -1,0 +1,28 @@
+== run M8 / exp1_stream_progress.py (2026-12-25 16:13:39) ==
+==============================================================================
+【1) stream_mode=['updates','custom']：CLI 同时收进度事件和节点更新】
+  [进度  10%] retrieving         开始获取 上海 天气
+  [进度  35%] retrieving         天气数据已取得
+  [节点更新] retrieving -> {'weather': '上海：阵雨，8℃，湿度 95%（离线演示数据）'}
+  [进度  55%] judging            根据天气判断是否适合户外跑步
+  [进度  70%] judging            不适合户外跑步：阵雨、8℃湿冷（建议室内运动）
+  [节点更新] judging -> {'verdict': '不适合户外跑步：阵雨、8℃湿冷（建议室内运动）'}
+  [进度  80%] awaiting_approval  等待用户确认（本离线演示不真正阻塞）
+  [节点更新] awaiting_approval -> {'status': 'awaiting_approval'}
+  [进度 100%] sent               晨报邮件已发送（模拟）
+  [节点更新] sent -> {'status': 'sent', 'result': '上海 晨报已发送（模拟）'}
+
+==============================================================================
+【2) stream_mode='values'：每一步的完整 State 快照】
+  snapshot[0]: {'city': '上海'}
+  snapshot[1]: {'city': '上海', 'weather': '上海：阵雨，8℃，湿度 95%（离线演示数据）'}
+  snapshot[2]: {'city': '上海', 'weather': '上海：阵雨，8℃，湿度 95%（离线演示数据）', 'verdict': '不适合户外跑步：阵雨、8℃湿冷（建议室内运动）'}
+  snapshot[3]: {'city': '上海', 'weather': '上海：阵雨，8℃，湿度 95%（离线演示数据）', 'verdict': '不适合户外跑步：阵雨、8℃湿冷（建议室内运动）', 'status': 'awaiting_approval'}
+  snapshot[4]: {'city': '上海', 'weather': '上海：阵雨，8℃，湿度 95%（离线演示数据）', 'verdict': '不适合户外跑步：阵雨、8℃湿冷（建议室内运动）', 'status': 'sent', 'result': '上海 晨报已发送（模拟）'}
+  values 快照数: 5
+
+==============================================================================
+【3) invoke 最终 State】 {'city': '上海', 'weather': '上海：阵雨，8℃，湿度 95%（离线演示数据）', 'verdict': '不适合户外跑步：阵雨、8℃湿冷（建议室内运动）', 'status': 'sent', 'result': '上海 晨报已发送（模拟）'}
+
+检查：进度事件顺序 retrieving→judging→awaiting_approval→sent、最终 status=sent = ✅
+== exit code 0 ==

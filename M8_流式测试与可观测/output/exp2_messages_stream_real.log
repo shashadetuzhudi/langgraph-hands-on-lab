@@ -1,0 +1,6 @@
+== run M8 / exp2_messages_stream_real.py (2026-12-25 16:14:15) ==
+用户> 用三句话介绍上海天气的主要特点。
+助手(token 流)> 上海属亚热带季风气候，四季分明，年均气温约16—18℃。夏季炎热潮湿，7、8月常超35℃，并受台风影响；冬季阴冷少雪，湿冷感明显。降水集中在6月梅雨季和夏季，全年雨量约1100—1200毫米，春秋两季最为舒适宜人。
+
+收到 token chunks: 31 | metadata keys: ['checkpoint_ns', 'langgraph_checkpoint_ns', 'langgraph_node', 'langgraph_path', 'langgraph_step', 'langgraph_triggers', 'lc_versions', 'ls_integration', 'ls_model_name', 'ls_model_type', 'ls_provider', 'ls_temperature']
+== exit code 0 ==

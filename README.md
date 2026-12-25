@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M7）
+# LangGraph 实战实验区（M0–M8）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store、interrupt 人工审批/拒绝/跨进程恢复，以及重试、超时降级、幂等账本与 unknown 对账（M7 可靠性）。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store、interrupt 人工审批/拒绝/跨进程恢复、重试/超时降级/幂等账本/unknown 对账，以及 M8 的流式输出、离线/集成 pytest、本地脱敏日志与真实天气问答测试评估闭环。
 
-> 当前公开版本包含 **M0–M7** 八个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M8** 九个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -126,6 +126,21 @@
   - [src/real_add_retry_simple.py](M7_可靠性/src/real_add_retry_simple.py)：极简纯 add 重试（`FAIL_LEFT=2`，无数据库/幂等）
   - [src/real_weather_retry_simple.py](M7_可靠性/src/real_weather_retry_simple.py)：真实 qwen4-max + 真实和风天气工具 + `time.sleep(0.05)` 模拟超时重试
 
+### M8 流式、测试与可观测性
+
+- [笔记.md](M8_流式测试与可观测/笔记.md)：custom/updates/values/messages 流式、pytest、本地结构化日志脱敏、故障 trace、30 条真实天气问答测试评估
+- [技术总结_M8.md](M8_流式测试与可观测/技术总结_M8.md)：章节体系化总结
+- [技术重点_流式测试与可观测.md](M8_流式测试与可观测/技术重点_流式测试与可观测.md)：stream_mode 语义、测试断言分层、真实评估漂移边界、脱敏/可观测边界
+- [调用流程_流式与真实验证.md](M8_流式测试与可观测/调用流程_流式与真实验证.md)：流式观察链 + 测试集→真实 chat 日志→对比报告数据流
+- [真实天气问答测试_数据与结果.md](M8_流式测试与可观测/真实天气问答测试_数据与结果.md)：30 条三档测试集、期望快照、实际日志、对比验证结果（30/30）
+- [验收.md](M8_流式测试与可观测/验收.md)
+- 代码：
+  - [src/stream_pipeline.py](M8_流式测试与可观测/src/stream_pipeline.py)、[src/exp1_stream_progress.py](M8_流式测试与可观测/src/exp1_stream_progress.py)、[src/exp2_messages_stream_real.py](M8_流式测试与可观测/src/exp2_messages_stream_real.py)：流式四模式、custom 进度、真实 token 流
+  - [src/observability.py](M8_流式测试与可观测/src/observability.py)、[src/exp3_fault_trace.py](M8_流式测试与可观测/src/exp3_fault_trace.py)：本地 JSONL 脱敏日志、节点 I/O 故障定位
+  - [src/weather_rules.py](M8_流式测试与可观测/src/weather_rules.py)、[src/test_m8_stream_and_observability.py](M8_流式测试与可观测/src/test_m8_stream_and_observability.py)、[src/test_m8_integration_pytest.py](M8_流式测试与可观测/src/test_m8_integration_pytest.py)：`pytest 14 passed`（流式/脱敏 6 + 跨章集成 8）
+  - [src/build_weather_dataset.py](M8_流式测试与可观测/src/build_weather_dataset.py)、[src/real_weather_qa_chat.py](M8_流式测试与可观测/src/real_weather_qa_chat.py)、[src/analyze_weather_logs.py](M8_流式测试与可观测/src/analyze_weather_logs.py)：30 条真实天气问答生成/执行/对比
+  - 数据：[data/weather_test_cases.jsonl](M8_流式测试与可观测/data/weather_test_cases.jsonl)、[data/weather_expected_results.jsonl](M8_流式测试与可观测/data/weather_expected_results.jsonl)；结果：[output/weather_chat_actual.jsonl](M8_流式测试与可观测/output/weather_chat_actual.jsonl)、[output/weather_eval_report.json](M8_流式测试与可观测/output/weather_eval_report.json)
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -183,6 +198,12 @@ cmd /c "run.cmd M7 test_m7_offline.py"                    # M7 核心离线测�
 cmd /c "run.cmd M7 real_add_reliability_chat.py --demo"   # 真实 LLM + add + 超时重试 + SQLite 幂等自检
 cmd /c "run.cmd M7 real_add_retry_simple.py --demo"       # 极简真实 LLM + add + FAIL_LEFT=2 模拟超时重试
 cmd /c "run.cmd M7 real_weather_retry_simple.py --demo"   # 真实 LLM + 真实天气 + time.sleep 模拟超时重试
+cmd /c "run.cmd M8 exp1_stream_progress.py"               # custom/updates/values 流式
+cmd /c "run.cmd M8 exp2_messages_stream_real.py"          # 真实 token messages 流
+cmd /c "run.cmd M8 exp3_fault_trace.py"                   # 故障节点 trace 定位
+.\.venv\Scripts\python.exe -m pytest "M8_流式测试与可观测\src" -q   # 14 passed（pytest）
+cmd /c "run.cmd M8 real_weather_qa_chat.py"               # 30条真实天气问答，写实际日志
+cmd /c "run.cmd M8 analyze_weather_logs.py"               # 对比测试集/期望/实际日志→报告
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
@@ -192,6 +213,7 @@ cmd /c "run.cmd M7 real_weather_retry_simple.py --demo"   # 真实 LLM + 真实�
 > M5 的 exp1–exp3 与离线测试是确定性实验；`real_memory_chat.py` 会调用真实模型/和风 API，长期记忆用 `InMemoryStore`（仅当前进程，重启丢失，生产需持久 Store 后端）；演示 SQLite 同样不入库。
 > M6 的核心 exp1–3 与两个离线测试不联网/不需要模型 key；`real_add_approval_chat.py`、`real_mail_chat.py` 会调用真实云端 LLM/天气工具；真实发件需在本地 gitignored `config.toml` 填 `[email]`（`config.example.toml` 有通用模板），真实邮箱地址/授权码/含地址审计绝不入库。
 > M7 的 exp1–4 与 `test_m7_offline.py` 全部离线、不联网/无 key；三个 `real_*` 单文件示例会调用真实模型/天气 API，属于演示/集成脚本，`FAIL_LEFT`/SQLite 账本为本地示例，SQLite 文件均不入库。
+> M8 的流式/脱敏/集成 pytest 14 个离线、无网络/key；`exp2_messages_stream_real.py`、`real_weather_qa_chat.py` 与 `build_weather_dataset.py` 会调用真实 qwen4-max/和风天气 API（消耗少量配额）；测试临时目录固定 `.pytest_tmp`（已忽略），不生成带系统用户名的 pytest 临时目录。
 > 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
@@ -216,5 +238,6 @@ cmd /c "run.cmd M7 real_weather_retry_simple.py --demo"   # 真实 LLM + 真实�
 | M5 | `M5_长期记忆Store/src/test_m5_offline.py` | 11 个离线 unittest，跨 thread 偏好、命名空间隔离、不可信候选不污染、用户确认升级、删除 |
 | M6 | `M6_人类在环/src/test_m6_offline.py` + `test_real_mail_offline.py` | 22 个离线 unittest：interrupt 暂停/恢复/拒绝/坏值/篡改/错 thread/重复、SQLite 重开；审批策略持久化、SMTP mock、本地 `.eml`、工具策略 |
 | M7 | `M7_可靠性/src/test_m7_offline.py` | 9 个离线 unittest：RetryPolicy 暂时/永久/耗尽、async timeout 降级、非幂等重复/幂等去重/跨实例持久账本、unknown found/not_found |
+| M8 | `M8_流式测试与可观测/src/test_m8_*.py` | 14 个 pytest：流式 custom/updates/values、脱敏/JSONL；跨章集成天气正常/缺失/超时、路由、审批、重试幂等、thread/Store 隔离；另有 30 条真实天气问答对比 30/30 |
 
-M0/M2/M4/M5/M6/M7 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M7 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。
+M0/M2/M4/M5/M6/M7/M8 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M8 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。
