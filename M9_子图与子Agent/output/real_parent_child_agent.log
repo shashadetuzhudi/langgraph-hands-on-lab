@@ -1,0 +1,13 @@
+== run M9 / real_parent_child_agent.py (2026-12-25 18:08:37) ==
+== M9 真实父子 Agent：9 条；实际日志 parent_child_actual.jsonl ==
+AC01 省会/直辖市 北京 OK 13.165s used=2/3 error=None
+AC02 省会/直辖市 上海 OK 10.328s used=2/3 error=None
+AC03 省会/直辖市 昆明 OK 7.756s used=2/3 error=None
+AC04 地级市 苏州 OK 9.027s used=2/3 error=None
+AC05 地级市 青岛 OK 12.054s used=2/3 error=None
+AC06 地级市 桂林 OK 8.848s used=2/3 error=None
+AC07 县级市/县 昆山 OK 11.507s used=2/3 error=None
+AC08 县级市/县 义乌 OK 9.911s used=2/3 error=None
+AC09 县级市/县 晋江 OK 11.353s used=2/3 error=None
+完成，实际记录数: 9
+== exit code 0 ==

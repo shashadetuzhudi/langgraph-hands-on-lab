@@ -1,9 +1,9 @@
-# LangGraph 实战实验区（M0–M8）
+# LangGraph 实战实验区（M0–M9）
 
 以实验为主的 LangGraph 学习仓库：**中文讲义 + 可运行代码 + 离线测试 + 真实 API 联调日志**。
-从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store、interrupt 人工审批/拒绝/跨进程恢复、重试/超时降级/幂等账本/unknown 对账，以及 M8 的流式输出、离线/集成 pytest、本地脱敏日志与真实天气问答测试评估闭环。
+从环境定位、纯函数 `StateGraph`，到真实云端 LLM 调用真实和风天气工具的 Agent、带上下文记忆的持续对话 chat，再到动态并行、失败隔离、Command/条件边路由与循环控制、Checkpointer 持久化线程记忆与时间旅行、跨 thread 长期记忆 Store、interrupt 人工审批/拒绝/跨进程恢复、重试/超时降级/幂等账本/unknown 对账、M8 的流式输出/离线集成 pytest/本地脱敏日志/真实天气问答评估，以及 M9 的子图与子 Agent（父子 State 边界、checkpointer namespace、工具包装、权限/预算/白名单护栏、真实父子 Agent 天气+空气质量）。
 
-> 当前公开版本包含 **M0–M8** 九个章节；后续章节整理后会继续更新。
+> 当前公开版本包含 **M0–M9** 十个章节；后续章节整理后会继续更新。
 
 ---
 
@@ -141,6 +141,16 @@
   - [src/build_weather_dataset.py](M8_流式测试与可观测/src/build_weather_dataset.py)、[src/real_weather_qa_chat.py](M8_流式测试与可观测/src/real_weather_qa_chat.py)、[src/analyze_weather_logs.py](M8_流式测试与可观测/src/analyze_weather_logs.py)：30 条真实天气问答生成/执行/对比
   - 数据：[data/weather_test_cases.jsonl](M8_流式测试与可观测/data/weather_test_cases.jsonl)、[data/weather_expected_results.jsonl](M8_流式测试与可观测/data/weather_expected_results.jsonl)；结果：[output/weather_chat_actual.jsonl](M8_流式测试与可观测/output/weather_chat_actual.jsonl)、[output/weather_eval_report.json](M8_流式测试与可观测/output/weather_eval_report.json)
 
+### M9 子图与子 Agent
+
+- [笔记.md](M9_子图与子Agent/笔记.md)：阶段1离线子图节点/checkpointer/工具包装/委派护栏 + 阶段2真实父子 Agent 9条
+- [技术总结_M9.md](M9_子图与子Agent/技术总结_M9.md)：章节体系化总结
+- [技术重点_子图与权限.md](M9_子图与子Agent/技术重点_子图与权限.md)：State 边界、checkpoint namespace、权限/预算/不可信结果/Store 隔离
+- [调用流程_父子Agent.md](M9_子图与子Agent/调用流程_父子Agent.md)：真实父→子（空气质量）→综合回答调用流程
+- [验收.md](M9_子图与子Agent/验收.md)
+- 阶段1离线代码/测试：`src/m9_common.py`、`exp1_subgraph_as_node.py`、`exp2_subgraph_checkpoint.py`、`exp3_subagent_as_tool_offline.py`、`exp4_delegation_guardrails.py`、`test_m9_offline.py`（pytest 9 passed）
+- 阶段2真实父子：`src/build_air_quality_dataset.py`、`src/real_parent_child_agent.py`、`src/analyze_parent_child_logs.py`；数据 `data/air_quality_cases.jsonl`、`data/air_quality_expected.jsonl`（9条三档各3）；实际日志 `output/parent_child_actual.jsonl`、报告 `output/parent_child_eval_report.json`（passed=9/9）
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -204,6 +214,13 @@ cmd /c "run.cmd M8 exp3_fault_trace.py"                   # 故障节点 trace �
 .\.venv\Scripts\python.exe -m pytest "M8_流式测试与可观测\src" -q   # 14 passed（pytest）
 cmd /c "run.cmd M8 real_weather_qa_chat.py"               # 30条真实天气问答，写实际日志
 cmd /c "run.cmd M8 analyze_weather_logs.py"               # 对比测试集/期望/实际日志→报告
+cmd /c "run.cmd M9 exp1_subgraph_as_node.py"              # 子图作为父图节点 + subgraphs namespace
+cmd /c "run.cmd M9 exp2_subgraph_checkpoint.py"           # 父子 checkpointer/namespace 实测
+cmd /c "run.cmd M9 exp3_subagent_as_tool_offline.py"      # 子图包装成工具 JSON 边界
+cmd /c "run.cmd M9 exp4_delegation_guardrails.py"         # 权限/预算/白名单/Store 隔离
+.\.venv\Scripts\python.exe -m pytest "M9_子图与子Agent\src\test_m9_offline.py" -q   # 9 passed
+cmd /c "run.cmd M9 real_parent_child_agent.py"            # 真实父子 qwen4-max + 和风天气/空气质量 9条
+cmd /c "run.cmd M9 analyze_parent_child_logs.py"          # 对比报告
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。
@@ -214,6 +231,7 @@ cmd /c "run.cmd M8 analyze_weather_logs.py"               # 对比测试集/期�
 > M6 的核心 exp1–3 与两个离线测试不联网/不需要模型 key；`real_add_approval_chat.py`、`real_mail_chat.py` 会调用真实云端 LLM/天气工具；真实发件需在本地 gitignored `config.toml` 填 `[email]`（`config.example.toml` 有通用模板），真实邮箱地址/授权码/含地址审计绝不入库。
 > M7 的 exp1–4 与 `test_m7_offline.py` 全部离线、不联网/无 key；三个 `real_*` 单文件示例会调用真实模型/天气 API，属于演示/集成脚本，`FAIL_LEFT`/SQLite 账本为本地示例，SQLite 文件均不入库。
 > M8 的流式/脱敏/集成 pytest 14 个离线、无网络/key；`exp2_messages_stream_real.py`、`real_weather_qa_chat.py` 与 `build_weather_dataset.py` 会调用真实 qwen4-max/和风天气 API（消耗少量配额）；测试临时目录固定 `.pytest_tmp`（已忽略），不生成带系统用户名的 pytest 临时目录。
+> M9 阶段1 全部离线、无 LLM/网络/key；阶段2 的 `build_air_quality_dataset.py` 与 `real_parent_child_agent.py` 会调用真实 qwen4-max/和风天气/空气质量 API（9条分层用例）；预算/权限/白名单由工具配置和包装代码实现；日志/data 不含凭据。
 > 仓库中的实测日志是 2026-12-23/24 的快照，仅作学习记录。
 
 ---
@@ -239,5 +257,6 @@ cmd /c "run.cmd M8 analyze_weather_logs.py"               # 对比测试集/期�
 | M6 | `M6_人类在环/src/test_m6_offline.py` + `test_real_mail_offline.py` | 22 个离线 unittest：interrupt 暂停/恢复/拒绝/坏值/篡改/错 thread/重复、SQLite 重开；审批策略持久化、SMTP mock、本地 `.eml`、工具策略 |
 | M7 | `M7_可靠性/src/test_m7_offline.py` | 9 个离线 unittest：RetryPolicy 暂时/永久/耗尽、async timeout 降级、非幂等重复/幂等去重/跨实例持久账本、unknown found/not_found |
 | M8 | `M8_流式测试与可观测/src/test_m8_*.py` | 14 个 pytest：流式 custom/updates/values、脱敏/JSONL；跨章集成天气正常/缺失/超时、路由、审批、重试幂等、thread/Store 隔离；另有 30 条真实天气问答对比 30/30 |
+| M9 | `M9_子图与子Agent/src/test_m9_offline.py` | 9 个 pytest：子图节点/namespace/checkpointer/工具包装/权限/预算/白名单/Store隔离；阶段2 真实父子天气+空气质量 9/9 |
 
-M0/M2/M4/M5/M6/M7/M8 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M8 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。
+M0/M2/M4/M5/M6/M7/M8/M9 的真实 API 联调日志保存在各自 `output/`，用于证明真实链路跑通；M3–M9 的确定性实验日志也保存在各自 `output/`；离线测试用于持续回归。

@@ -1,0 +1,14 @@
+== run M9 / exp3_subagent_as_tool_offline.py (2026-12-25 17:23:27) ==
+====================================================================================
+【1) 父图调用子 Agent 工具：上海】
+父最终 State: {'city': '上海', 'child_result': '{"city": "上海", "air_data": {"aqi": 50, "category": "优", "primary_pollutant": "无", "source": "offline_fake_air"}, "verdict": "acceptable"}', 'final_answer': '上海 子Agent返回：AQI=50，优，结论=acceptable'}
+父 State 字段: ['child_result', 'city', 'final_answer'] | 包含子图内部 air_data/verdict? -> False
+工具返回(子图包装 JSON): {'city': '上海', 'air_data': {'aqi': 50, 'category': '优', 'primary_pollutant': '无', 'source': 'offline_fake_air'}, 'verdict': 'acceptable'}
+
+====================================================================================
+【2) 缺失城市：子 Agent 返回 unknown，父走 fallback，不编造】
+父最终 State: {'city': '不存在的城市', 'child_result': '{"city": "不存在的城市", "air_data": null, "verdict": "unknown"}', 'final_answer': '不存在的城市 空气质量子Agent无数据：unknown（fallback，不编造）'}
+工具返回: {'city': '不存在的城市', 'air_data': None, 'verdict': 'unknown'}
+
+检查：父只拿工具返回、子图内部 State 不进入父 State、缺失城市 fallback 不编造 = ✅
+== exit code 0 ==

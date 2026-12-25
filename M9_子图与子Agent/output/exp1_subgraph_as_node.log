@@ -1,0 +1,15 @@
+== run M9 / exp1_subgraph_as_node.py (2026-12-25 17:22:16) ==
+==============================================================================
+【1) invoke：子图作为节点，输出合并回父 State】
+最终 State: {'city': '上海', 'weather': '阵雨，8℃', 'air_data': {'aqi': 50, 'category': '优', 'primary_pollutant': '无', 'source': 'offline_fake_air'}, 'verdict': 'acceptable', 'final_answer': '上海 天气=阵雨，8℃；空气质量 AQI=50 优；结论=acceptable'}
+
+==============================================================================
+【2) stream(..., stream_mode='updates', subgraphs=True)：看父子命名空间】
+  namespace=<root> chunk={'collect_weather': {'weather': '霾，6℃'}}
+  namespace=analyze_air:e3ca5366-2f50-cb35-3a51-4745c2e45cdf chunk={'fetch_air': {'air_data': {'aqi': 118, 'category': '轻度污染', 'primary_pollutant': 'PM2.5', 'source': 'offline_fake_air'}}}
+  namespace=analyze_air:e3ca5366-2f50-cb35-3a51-4745c2e45cdf chunk={'judge_air': {'verdict': 'unhealthy'}}
+  namespace=<root> chunk={'analyze_air': {'city': '石家庄', 'air_data': {'aqi': 118, 'category': '轻度污染', 'primary_pollutant': 'PM2.5', 'source': 'offline_fake_air'}, 'verdict': 'unhealthy'}}
+  namespace=<root> chunk={'finalize': {'final_answer': '石家庄 天气=霾，6℃；空气质量 AQI=118 轻度污染；结论=unhealthy'}}
+
+检查：子图字段合并回父图、最终结果正确、subgraphs=True 看到子图 namespace = ✅
+== exit code 0 ==

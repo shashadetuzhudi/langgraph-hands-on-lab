@@ -1,0 +1,12 @@
+== run M9 / build_air_quality_dataset.py (2026-12-25 18:07:33) ==
+AC01 省会/直辖市 北京 OK W=晴/晴 -11~-4℃ | AIR AQI=21 优 None
+AC02 省会/直辖市 上海 OK W=多云/多云 0~8℃ | AIR AQI=96 良 PM 2.5
+AC03 省会/直辖市 昆明 OK W=阴/阴 4~11℃ | AIR AQI=31 优 None
+AC04 地级市 苏州 OK W=晴/晴 -3~7℃ | AIR AQI=119 轻度污染 PM 2.5
+AC05 地级市 青岛 OK W=小雪/多云 -5~1℃ | AIR AQI=35 优 None
+AC06 地级市 桂林 OK W=多云/多云 3~11℃ | AIR AQI=77 良 PM 2.5
+AC07 县级市/县 昆山 OK W=晴/晴 -3~8℃ | AIR AQI=120 轻度污染 PM 2.5
+AC08 县级市/县 义乌 OK W=阵雨/多云 0~11℃ | AIR AQI=50 优 None
+AC09 县级市/县 晋江 OK W=小雨/阴 10~19℃ | AIR AQI=10 优 None
+写入 9 条测试集 / 9 条期望集到 <PROJECT_ROOT>\M9_子图与子Agent\data
+== exit code 0 ==

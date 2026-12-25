@@ -1,0 +1,20 @@
+== run M9 / analyze_parent_child_logs.py (2026-12-25 18:10:46) ==
+================================================================================================
+测试集 9 条 | 期望 9 | 实际日志 9
+  provincial_capital   total=3 passed=3
+  prefecture_city      total=3 passed=3
+  county_city          total=3 passed=3
+  总体: passed=9/9 failed=0 | weather_match=9/9 air_match=9/9 answer_complete=9/9
+------------------------------------------------------------------------------------------------
+✅ AC01 省会/直辖市   北京   elapsed=13.165s used=2/3 
+✅ AC02 省会/直辖市   上海   elapsed=10.328s used=2/3 
+✅ AC03 省会/直辖市   昆明   elapsed=7.756s used=2/3 
+✅ AC04 地级市      苏州   elapsed=9.027s used=2/3 
+✅ AC05 地级市      青岛   elapsed=12.054s used=2/3 
+✅ AC06 地级市      桂林   elapsed=8.848s used=2/3 
+✅ AC07 县级市/县    昆山   elapsed=11.507s used=2/3 
+✅ AC08 县级市/县    义乌   elapsed=9.911s used=2/3 
+✅ AC09 县级市/县    晋江   elapsed=11.353s used=2/3 
+
+报告已写入: <PROJECT_ROOT>\M9_子图与子Agent\output\parent_child_eval_report.json
+== exit code 0 ==

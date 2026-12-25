@@ -1,0 +1,23 @@
+== run M9 / exp2_subgraph_checkpoint.py (2026-12-25 17:23:15) ==
+====================================================================================
+【1) 父图带 saver、子图也带自己的 saver：父线程 t1 运行上海】
+父最终 State: {'city': '上海', 'weather': '阵雨，8℃', 'air_data': {'aqi': 50, 'category': '优', 'primary_pollutant': '无', 'source': 'offline_fake_air'}, 'verdict': 'acceptable', 'final_answer': '上海 天气=阵雨，8℃；空气质量 AQI=50 优；结论=acceptable'}
+parent_saver storage['parent-t1'] namespaces: ['', 'analyze_air:0a7b9206-a6a2-a59b-8a51-2919df5e4799']
+child_saver storage keys (嵌套运行后): []
+
+====================================================================================
+【2) 另一个父线程 t2 运行北京：父子状态隔离】
+父最终 State: {'city': '北京', 'weather': '晴，20℃', 'air_data': {'aqi': 31, 'category': '优', 'primary_pollutant': '无', 'source': 'offline_fake_air'}, 'verdict': 'acceptable', 'final_answer': '北京 天气=晴，20℃；空气质量 AQI=31 优；结论=acceptable'}
+t1 仍为: 上海 50
+t2 为: 北京 31
+parent_saver storage['parent-t2'] namespaces: ['', 'analyze_air:02733b2d-d92d-23b5-30b7-e638a94a5890']
+
+====================================================================================
+【3) 子图独立运行（自己的 saver）】
+子图独立结果: {'city': '昆明', 'air_data': {'aqi': 42, 'category': '优', 'primary_pollutant': '无', 'source': 'offline_fake_air'}, 'verdict': 'acceptable'}
+child_saver storage keys (独立运行后): ['child-standalone']
+parent_saver storage keys: ['parent-t1', 'parent-t2']
+child_saver 的 child-standalone State: {'city': '昆明', 'air_data': {'aqi': 42, 'category': '优', 'primary_pollutant': '无', 'source': 'offline_fake_air'}, 'verdict': 'acceptable'}
+
+检查：父 saver 保存子图 namespace、子图自己的 saver 在嵌套时未写、独立运行写自己的 saver、不同父线程隔离 = ✅
+== exit code 0 ==
