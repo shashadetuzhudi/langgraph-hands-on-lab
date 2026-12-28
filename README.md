@@ -146,10 +146,12 @@
 - [笔记.md](M9_子图与子Agent/笔记.md)：阶段1离线子图节点/checkpointer/工具包装/委派护栏 + 阶段2真实父子 Agent 9条
 - [技术总结_M9.md](M9_子图与子Agent/技术总结_M9.md)：章节体系化总结
 - [技术重点_子图与权限.md](M9_子图与子Agent/技术重点_子图与权限.md)：State 边界、checkpoint namespace、权限/预算/不可信结果/Store 隔离
+- [结果校验与信任边界.md](M9_子图与子Agent/结果校验与信任边界.md)：add 重算特例、天气来源一致/快照、情感无唯一真值、副作用查账本；当前真实天气 wrapper 只做白名单/结构校验的局限
 - [调用流程_父子Agent.md](M9_子图与子Agent/调用流程_父子Agent.md)：真实父→子（空气质量）→综合回答调用流程
 - [验收.md](M9_子图与子Agent/验收.md)
 - 阶段1离线代码/测试：`src/m9_common.py`、`exp1_subgraph_as_node.py`、`exp2_subgraph_checkpoint.py`、`exp3_subagent_as_tool_offline.py`、`exp4_delegation_guardrails.py`、`test_m9_offline.py`（pytest 9 passed）
 - 阶段2真实父子：`src/build_air_quality_dataset.py`、`src/real_parent_child_agent.py`、`src/analyze_parent_child_logs.py`；数据 `data/air_quality_cases.jsonl`、`data/air_quality_expected.jsonl`（9条三档各3）；实际日志 `output/parent_child_actual.jsonl`、报告 `output/parent_child_eval_report.json`（passed=9/9）
+- 手动 add 父子教具：`src/simple_parent_child_add_chat.py`（极简：父 `delegate_add` → 子 `add`）；`src/guarded_parent_child_add_chat.py`（权限缩小+SharedBudget(3)+子 JSON 解析/白名单/自洽校验+错误 fallback，手动 `/模拟失败` `/reset` `/exit`）；`src/simple_add_chat.py` 仅单 Agent 对照（非父子）
 
 ### 公共资源
 
@@ -219,6 +221,8 @@ cmd /c "run.cmd M9 exp2_subgraph_checkpoint.py"           # 父子 checkpointer/
 cmd /c "run.cmd M9 exp3_subagent_as_tool_offline.py"      # 子图包装成工具 JSON 边界
 cmd /c "run.cmd M9 exp4_delegation_guardrails.py"         # 权限/预算/白名单/Store 隔离
 .\.venv\Scripts\python.exe -m pytest "M9_子图与子Agent\src\test_m9_offline.py" -q   # 9 passed
+cmd /c "run.cmd M9 simple_parent_child_add_chat.py --demo"      # 极简真实父子 add
+cmd /c "run.cmd M9 guarded_parent_child_add_chat.py"            # 带护栏真实父子 add（手动 /模拟失败 /reset /exit）
 cmd /c "run.cmd M9 real_parent_child_agent.py"            # 真实父子 qwen4-max + 和风天气/空气质量 9条
 cmd /c "run.cmd M9 analyze_parent_child_logs.py"          # 对比报告
 ```

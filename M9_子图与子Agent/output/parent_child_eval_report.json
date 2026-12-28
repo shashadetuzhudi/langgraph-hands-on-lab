@@ -94,31 +94,31 @@
       },
       "expected_weather": {
         "city": "北京",
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "day_condition": "晴",
         "night_condition": "晴",
-        "temp_min_c": -11,
-        "temp_max_c": -4,
+        "temp_min_c": -6,
+        "temp_max_c": 3,
         "precip_mm": 0,
-        "wind_dir_day": "北风",
+        "wind_dir_day": "东北风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "北京",
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "day_condition": "晴",
         "night_condition": "晴",
-        "temp_min_c": -11,
-        "temp_max_c": -4,
+        "temp_min_c": -6,
+        "temp_max_c": 3,
         "precip_mm": 0,
-        "wind_dir_day": "北风",
+        "wind_dir_day": "东北风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "北京",
-        "aqi": 21,
+        "aqi": 41,
         "category": "优",
         "primary_pollutant": null,
         "index_code": "cn-mee",
@@ -127,16 +127,16 @@
       },
       "actual_air": {
         "city": "北京",
-        "aqi": 21,
+        "aqi": 41,
         "category": "优",
         "primary_pollutant": null,
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已查询完成，以下是北京今天（2026-12-25）的综合情况：\n\n**🌤 天气（和风天气）**\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-11℃ / 最高气温：-4℃\n- 降水：0 mm（无降水）\n- 白天风向风力：北风 1-3 级\n\n**🌬 空气质量（AQI，中国标准）**\n- AQI：21\n- 等级：优\n- 首要污染物：无\n\n**✅ 户外活动建议**\n今天空气质量优、全天晴朗无降水、风力较小，从空气和天气条件看**适合户外活动**。但气温极低（-11℃ 至 -4℃），属于严寒天气，建议：\n- 穿戴羽绒服、帽子、手套等做好充分保暖；\n- 尽量安排在中午前后气温相对较高的时段活动，缩短户外停留时间；\n- 老人、儿童及心脑血管疾病人群需谨慎，注意防冻伤。",
+      "parent_final_answer": "已完成两项查询，以下是北京今天（2026-12-28）的综合情况：\n\n**🌤 天气（来源：和风天气 3 天预报）**\n- 白天天气：晴\n- 夜间天气：晴\n- 最低气温：-6℃ / 最高气温：3℃\n- 降水：0 mm（无降水）\n- 白天风向风力：东北风 1-3 级\n\n**🌬 空气质量（来源：和风空气质量，CN AQI 标准）**\n- AQI：41\n- 等级：优\n- 首要污染物：无\n\n**✅ 户外活动建议**\n今天北京全天晴朗、无降水、风力小，空气质量为优，非常适合户外活动。但气温较低（-6℃~3℃），建议穿羽绒服等保暖衣物，注意头部和手部防寒；老人和儿童户外时间不宜过长。推荐在中午前后气温较高时段进行散步、慢跑等活动。",
       "error": null,
-      "elapsed_sec": 13.165
+      "elapsed_sec": 11.424
     },
     {
       "id": "AC02",
@@ -209,31 +209,31 @@
       },
       "expected_weather": {
         "city": "上海",
-        "date": "2026-12-25",
-        "day_condition": "多云",
+        "date": "2026-12-28",
+        "day_condition": "晴",
         "night_condition": "多云",
-        "temp_min_c": 0,
-        "temp_max_c": 8,
+        "temp_min_c": 2,
+        "temp_max_c": 10,
         "precip_mm": 0,
-        "wind_dir_day": "西北风",
+        "wind_dir_day": "西南风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "上海",
-        "date": "2026-12-25",
-        "day_condition": "多云",
+        "date": "2026-12-28",
+        "day_condition": "晴",
         "night_condition": "多云",
-        "temp_min_c": 0,
-        "temp_max_c": 8,
+        "temp_min_c": 2,
+        "temp_max_c": 10,
         "precip_mm": 0,
-        "wind_dir_day": "西北风",
+        "wind_dir_day": "西南风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "上海",
-        "aqi": 96,
+        "aqi": 61,
         "category": "良",
         "primary_pollutant": "PM 2.5",
         "index_code": "cn-mee",
@@ -242,16 +242,16 @@
       },
       "actual_air": {
         "city": "上海",
-        "aqi": 96,
+        "aqi": 61,
         "category": "良",
         "primary_pollutant": "PM 2.5",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已查询完成，两项数据均来自工具返回，综合结果如下：\n\n**上海今日天气（2026-12-25）**\n- 白天天气：多云；夜间天气：多云\n- 气温：最低 0℃ / 最高 8℃\n- 降水：0 mm（无降水）\n- 白天风向风力：西北风 1-3 级\n\n**上海当前空气质量**\n- AQI：96\n- 等级：良\n- 首要污染物：PM2.5\n\n**户外活动建议**：今天总体适合户外活动——无降水、风力小。但气温较低（0~8℃），请注意保暖；空气质量为\"良\"且 AQI 接近 100，敏感人群（老人、儿童、呼吸道疾病患者）建议缩短长时间剧烈户外运动的时长，普通人群正常活动即可。",
+      "parent_final_answer": "已查询完成，以下是上海今天（2026-12-28）的综合情况：\n\n**🌤 天气**\n- 白天：晴；夜间：多云\n- 气温：最低 2℃ / 最高 10℃\n- 降水：0 mm（无降水）\n- 白天风向风力：西南风 1-3 级\n\n**🌫 空气质量**\n- AQI：61\n- 等级：良\n- 首要污染物：PM2.5\n\n**✅ 户外活动建议**\n今天适合户外活动。天气晴朗、无降水、风力较小，空气质量为\"良\"，一般人群可正常进行户外活动。但气温偏低（2-10℃），建议注意保暖；对 PM2.5 敏感的少数人群（如呼吸道疾病患者）可适当减少长时间剧烈户外运动。",
       "error": null,
-      "elapsed_sec": 10.328
+      "elapsed_sec": 9.378
     },
     {
       "id": "AC03",
@@ -323,31 +323,31 @@
       },
       "expected_weather": {
         "city": "昆明",
-        "date": "2026-12-25",
-        "day_condition": "阴",
-        "night_condition": "阴",
-        "temp_min_c": 4,
-        "temp_max_c": 11,
+        "date": "2026-12-28",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 7,
+        "temp_max_c": 20,
         "precip_mm": 0,
-        "wind_dir_day": "东风",
+        "wind_dir_day": "西风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "昆明",
-        "date": "2026-12-25",
-        "day_condition": "阴",
-        "night_condition": "阴",
-        "temp_min_c": 4,
-        "temp_max_c": 11,
+        "date": "2026-12-28",
+        "day_condition": "多云",
+        "night_condition": "多云",
+        "temp_min_c": 7,
+        "temp_max_c": 20,
         "precip_mm": 0,
-        "wind_dir_day": "东风",
+        "wind_dir_day": "西风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "昆明",
-        "aqi": 31,
+        "aqi": 37,
         "category": "优",
         "primary_pollutant": null,
         "index_code": "cn-mee",
@@ -356,16 +356,16 @@
       },
       "actual_air": {
         "city": "昆明",
-        "aqi": 31,
+        "aqi": 37,
         "category": "优",
         "primary_pollutant": null,
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已查询到昆明今天（2026-12-25）的天气和空气质量数据，综合如下：\n\n**天气**\n- 白天/夜间天气：阴 / 阴\n- 气温：最低 4℃，最高 11℃\n- 降水：0 mm（无降水）\n- 白天风向风力：东风 1-3 级\n\n**空气质量**\n- AQI：31\n- 等级：优\n- 首要污染物：无\n\n**建议**：今天昆明空气质量优、无降水、风力小，适合户外活动。不过全天阴天、气温偏低（4~11℃），建议穿保暖外套，早晚注意防寒；阴天紫外线较弱，但长时间户外仍可适当防护。",
+      "parent_final_answer": "已查询昆明今日天气与空气质量，综合如下：\n\n**📅 昆明 · 2026-12-28**\n\n**天气**（来源：和风天气）\n- 白天/夜间天气：多云 / 多云\n- 气温：最低 7℃，最高 20℃\n- 降水：0 mm\n- 白天风向风力：西风 1-3 级\n\n**空气质量**（来源：和风空气质量，CN-MEE 标准）\n- AQI：37\n- 等级：优\n- 首要污染物：无\n\n**✅ 建议：非常适合户外活动**\n今天昆明多云无降水，气温 7~20℃ 温和舒适，风力微弱，空气质量优（AQI 37），适宜徒步、骑行、郊游等各类户外活动。早晚偏凉，建议备一件外套；白天户外注意适当防晒补水。",
       "error": null,
-      "elapsed_sec": 7.756
+      "elapsed_sec": 11.715
     },
     {
       "id": "AC04",
@@ -438,169 +438,55 @@
       },
       "expected_weather": {
         "city": "苏州",
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "day_condition": "晴",
-        "night_condition": "晴",
-        "temp_min_c": -3,
-        "temp_max_c": 7,
+        "night_condition": "多云",
+        "temp_min_c": 1,
+        "temp_max_c": 10,
         "precip_mm": 0,
-        "wind_dir_day": "西北风",
+        "wind_dir_day": "西南风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "苏州",
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "day_condition": "晴",
-        "night_condition": "晴",
-        "temp_min_c": -3,
-        "temp_max_c": 7,
+        "night_condition": "多云",
+        "temp_min_c": 1,
+        "temp_max_c": 10,
         "precip_mm": 0,
-        "wind_dir_day": "西北风",
+        "wind_dir_day": "西南风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "苏州",
-        "aqi": 119,
-        "category": "轻度污染",
-        "primary_pollutant": "PM 2.5",
+        "aqi": 60,
+        "category": "良",
+        "primary_pollutant": "PM 10",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
       "actual_air": {
         "city": "苏州",
-        "aqi": 119,
-        "category": "轻度污染",
-        "primary_pollutant": "PM 2.5",
+        "aqi": 60,
+        "category": "良",
+        "primary_pollutant": "PM 10",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已查询苏州今天的天气和空气质量，结果如下：\n\n**天气（2026-12-25，苏州）**\n- 白天/夜间天气：晴 / 晴\n- 气温：最低 -3℃，最高 7℃\n- 降水：0 mm\n- 白天风向风力：西北风 1-3 级\n\n**空气质量（苏州）**\n- AQI：119\n- 等级：轻度污染\n- 首要污染物：PM2.5\n\n**综合建议**：今天苏州晴朗无降水、风力小，但气温偏低（最低 -3℃），且空气质量为轻度污染（AQI 119，PM2.5 为主）。可以进行短时间、低强度的户外活动（如散步），注意保暖；建议减少长时间或剧烈运动（如跑步、骑行），敏感人群（老人、儿童、呼吸道疾病患者）尽量缩短户外停留或佩戴口罩。",
+      "parent_final_answer": "已查询到苏州今天（2026-12-28）的天气与空气质量数据，综合如下：\n\n**🌤 天气（来源：和风天气 3 天预报）**\n- 白天天气：晴；夜间天气：多云\n- 气温：最低 1°C / 最高 10°C\n- 降水：0 mm（无降水）\n- 白天风向风力：西南风 1-3 级\n\n**🌫 空气质量（来源：和风空气质量实时数据，AQI 中国标准）**\n- AQI：60\n- 等级：良\n- 首要污染物：PM10\n\n**✅ 户外活动建议：适合**\n今天苏州晴朗无雨、风力小，空气质量为\"良\"，适合户外活动。但气温偏低（1~10°C），建议注意保暖，选择中午前后较暖时段出行；对颗粒物敏感的人群可适当减少长时间剧烈户外运动。",
       "error": null,
-      "elapsed_sec": 9.027
+      "elapsed_sec": 10.579
     },
     {
       "id": "AC05",
       "tier": "prefecture_city",
       "tier_label": "地级市",
       "city": "青岛",
-      "passed": true,
-      "weather_mismatch": [],
-      "air_mismatch": [],
-      "answer_checks": {
-        "city": true,
-        "weather_date": true,
-        "day_condition": true,
-        "night_condition": true,
-        "temp_min_c": true,
-        "temp_max_c": true,
-        "precip_mm": true,
-        "wind_dir_day": true,
-        "wind_scale_day": true,
-        "aqi": true,
-        "air_category": true,
-        "primary_pollutant_label": true,
-        "activity_advice": true
-      },
-      "answer_missing": [],
-      "parent_calls": [
-        {
-          "name": "get_today_forecast",
-          "args": {
-            "city": "青岛"
-          }
-        },
-        {
-          "name": "analyze_air_quality",
-          "args": {
-            "city": "青岛"
-          }
-        }
-      ],
-      "child_calls": [
-        {
-          "name": "get_air_quality",
-          "args": {
-            "city": "青岛"
-          }
-        }
-      ],
-      "parent_tool_ok": true,
-      "child_permission_ok": true,
-      "no_parent_tool_in_child": true,
-      "no_child_tool_in_parent": true,
-      "schema_ok": true,
-      "budget_ok": true,
-      "budget": {
-        "limit": 3,
-        "used": 2,
-        "history": [
-          {
-            "who": "parent.analyze_air_quality",
-            "cost": 1,
-            "used_after": 1
-          },
-          {
-            "who": "child.get_air_quality",
-            "cost": 1,
-            "used_after": 2
-          }
-        ]
-      },
-      "expected_weather": {
-        "city": "青岛",
-        "date": "2026-12-25",
-        "day_condition": "小雪",
-        "night_condition": "多云",
-        "temp_min_c": -5,
-        "temp_max_c": 1,
-        "precip_mm": 0,
-        "wind_dir_day": "北风",
-        "wind_scale_day": "4-5",
-        "source": "QWeather /v7/weather/3d"
-      },
-      "actual_weather": {
-        "city": "青岛",
-        "date": "2026-12-25",
-        "day_condition": "小雪",
-        "night_condition": "多云",
-        "temp_min_c": -5,
-        "temp_max_c": 1,
-        "precip_mm": 0,
-        "wind_dir_day": "北风",
-        "wind_scale_day": "4-5",
-        "source": "QWeather /v7/weather/3d"
-      },
-      "expected_air": {
-        "city": "青岛",
-        "aqi": 35,
-        "category": "优",
-        "primary_pollutant": null,
-        "index_code": "cn-mee",
-        "index_name": "AQI (CN)",
-        "source": "QWeather /airquality/v1/current"
-      },
-      "actual_air": {
-        "city": "青岛",
-        "aqi": 35,
-        "category": "优",
-        "primary_pollutant": null,
-        "index_code": "cn-mee",
-        "index_name": "AQI (CN)",
-        "source": "QWeather /airquality/v1/current"
-      },
-      "parent_final_answer": "已完成两项查询，综合结果如下（数据均来自工具返回）：\n\n**📅 青岛今日（2026-12-25）**\n\n**天气**\n- 白天天气：小雪；夜间天气：多云\n- 气温：最低 -5℃ / 最高 1℃\n- 降水量：0 mm\n- 白天风向风力：北风 4-5 级\n\n**空气质量**\n- AQI：35\n- 等级：优\n- 首要污染物：无\n\n**🏃 户外活动建议**\n空气质量很好（优），呼吸环境无碍；但今天白天有小雪，气温低至 -5℃，且北风 4-5 级较大，体感寒冷、路面可能湿滑。**总体不太适合长时间户外活动**。如需外出，建议缩短时间、注意防寒防风防滑；可考虑改为室内活动。",
-      "error": null,
-      "elapsed_sec": 12.054
-    },
-    {
-      "id": "AC06",
-      "tier": "prefecture_city",
-      "tier_label": "地级市",
-      "city": "桂林",
       "passed": true,
       "weather_mismatch": [],
       "air_mismatch": [],
@@ -625,6 +511,120 @@
         {
           "name": "get_today_forecast",
           "args": {
+            "city": "青岛"
+          }
+        },
+        {
+          "name": "analyze_air_quality",
+          "args": {
+            "city": "青岛"
+          }
+        }
+      ],
+      "child_calls": [
+        {
+          "name": "get_air_quality",
+          "args": {
+            "city": "青岛"
+          }
+        }
+      ],
+      "parent_tool_ok": true,
+      "child_permission_ok": true,
+      "no_parent_tool_in_child": true,
+      "no_child_tool_in_parent": true,
+      "schema_ok": true,
+      "budget_ok": true,
+      "budget": {
+        "limit": 3,
+        "used": 2,
+        "history": [
+          {
+            "who": "parent.analyze_air_quality",
+            "cost": 1,
+            "used_after": 1
+          },
+          {
+            "who": "child.get_air_quality",
+            "cost": 1,
+            "used_after": 2
+          }
+        ]
+      },
+      "expected_weather": {
+        "city": "青岛",
+        "date": "2026-12-28",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -1,
+        "temp_max_c": 5,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "actual_weather": {
+        "city": "青岛",
+        "date": "2026-12-28",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": -1,
+        "temp_max_c": 5,
+        "precip_mm": 0,
+        "wind_dir_day": "北风",
+        "wind_scale_day": "1-3",
+        "source": "QWeather /v7/weather/3d"
+      },
+      "expected_air": {
+        "city": "青岛",
+        "aqi": 65,
+        "category": "良",
+        "primary_pollutant": "PM 2.5",
+        "index_code": "cn-mee",
+        "index_name": "AQI (CN)",
+        "source": "QWeather /airquality/v1/current"
+      },
+      "actual_air": {
+        "city": "青岛",
+        "aqi": 65,
+        "category": "良",
+        "primary_pollutant": "PM 2.5",
+        "index_code": "cn-mee",
+        "index_name": "AQI (CN)",
+        "source": "QWeather /airquality/v1/current"
+      },
+      "parent_final_answer": "已完成两项查询，以下是青岛今天（2026-12-28）的综合情况：\n\n**🌤 天气（和风预报）**\n- 白天/夜间天气：晴 / 晴\n- 气温：最低 -1℃，最高 5℃\n- 降水：0 mm（无降水）\n- 白天风向风力：北风 1-3 级\n\n**🌫 空气质量（子 Agent 返回）**\n- AQI：65\n- 等级：良\n- 首要污染物：PM2.5\n\n**✅ 户外活动建议**\n今天适合户外活动：全天晴、无降水、风力小，空气质量为良。但气温较低（-1~5℃），建议做好保暖（帽子、手套、厚外套），尽量选中午前后较暖时段活动；对 PM2.5 敏感的人群可适当缩短户外剧烈运动时间。",
+      "error": null,
+      "elapsed_sec": 10.126
+    },
+    {
+      "id": "AC06",
+      "tier": "prefecture_city",
+      "tier_label": "地级市",
+      "city": "桂林",
+      "passed": true,
+      "weather_mismatch": [],
+      "air_mismatch": [],
+      "answer_checks": {
+        "city": true,
+        "weather_date": true,
+        "day_condition": true,
+        "night_condition": true,
+        "temp_min_c": true,
+        "temp_max_c": true,
+        "precip_mm": true,
+        "wind_dir_day": true,
+        "wind_scale_day": true,
+        "aqi": true,
+        "air_category": true,
+        "primary_pollutant_label": true,
+        "activity_advice": true
+      },
+      "answer_missing": [],
+      "parent_calls": [
+        {
+          "name": "get_today_forecast",
+          "args": {
             "city": "桂林"
           }
         },
@@ -667,49 +667,49 @@
       },
       "expected_weather": {
         "city": "桂林",
-        "date": "2026-12-25",
-        "day_condition": "多云",
-        "night_condition": "多云",
-        "temp_min_c": 3,
-        "temp_max_c": 11,
+        "date": "2026-12-28",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": 4,
+        "temp_max_c": 15,
         "precip_mm": 0,
-        "wind_dir_day": "北风",
-        "wind_scale_day": "3-4",
+        "wind_dir_day": "南风",
+        "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "桂林",
-        "date": "2026-12-25",
-        "day_condition": "多云",
-        "night_condition": "多云",
-        "temp_min_c": 3,
-        "temp_max_c": 11,
+        "date": "2026-12-28",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": 4,
+        "temp_max_c": 15,
         "precip_mm": 0,
-        "wind_dir_day": "北风",
-        "wind_scale_day": "3-4",
+        "wind_dir_day": "南风",
+        "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "桂林",
-        "aqi": 77,
-        "category": "良",
-        "primary_pollutant": "PM 2.5",
+        "aqi": 47,
+        "category": "优",
+        "primary_pollutant": null,
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
       "actual_air": {
         "city": "桂林",
-        "aqi": 77,
-        "category": "良",
-        "primary_pollutant": "PM 2.5",
+        "aqi": 47,
+        "category": "优",
+        "primary_pollutant": null,
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已完成两项查询，以下是桂林今天（2026-12-25）的综合情况：\n\n**🌤 天气（来源：和风天气）**\n- 白天天气：多云\n- 夜间天气：多云\n- 最低气温：3℃ / 最高气温：11℃\n- 降水：0 mm（无降水）\n- 白天风向风力：北风 3-4 级\n\n**🌫 空气质量（来源：空气质量子Agent）**\n- AQI：77\n- 等级：良\n- 首要污染物：PM2.5\n\n**✅ 户外活动建议**\n今天桂林无降水、空气质量为\"良\"，总体**适合户外活动**。但气温偏低（3~11℃）且北风 3-4 级，体感较冷，建议穿保暖防风衣物；对 PM2.5 敏感的人群（如呼吸道疾病患者）可适当缩短户外停留时间或选择上午较暖时段活动。",
+      "parent_final_answer": "已完成查询，以下是桂林今天（2026-12-28）的综合情况：\n\n**🌤 天气**（来源：和风天气 3 天预报）\n- 白天天气：晴\n- 夜间天气：晴\n- 气温：最低 4°C / 最高 15°C\n- 降水：0 mm（无降水）\n- 白天风向风力：南风 1-3 级\n\n**🍃 空气质量**（来源：和风空气质量，CN AQI 标准）\n- AQI：47\n- 等级：优\n- 首要污染物：无\n\n**✅ 户外活动建议**\n今天桂林全天晴朗、无降水、风力微弱，空气质量为优，**非常适合户外活动**（如登山、骑行、游江等）。唯一需要注意的是早晚气温较低（最低 4°C），建议早出晚归时添件外套保暖；白天 15°C 左右体感舒适，适宜长时间户外停留。",
       "error": null,
-      "elapsed_sec": 8.848
+      "elapsed_sec": 10.944
     },
     {
       "id": "AC07",
@@ -782,32 +782,32 @@
       },
       "expected_weather": {
         "city": "昆山",
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "day_condition": "晴",
-        "night_condition": "晴",
-        "temp_min_c": -3,
-        "temp_max_c": 8,
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 10,
         "precip_mm": 0,
-        "wind_dir_day": "西北风",
+        "wind_dir_day": "西南风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "昆山",
-        "date": "2026-12-25",
+        "date": "2026-12-28",
         "day_condition": "晴",
-        "night_condition": "晴",
-        "temp_min_c": -3,
-        "temp_max_c": 8,
+        "night_condition": "多云",
+        "temp_min_c": 0,
+        "temp_max_c": 10,
         "precip_mm": 0,
-        "wind_dir_day": "西北风",
+        "wind_dir_day": "西南风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "昆山",
-        "aqi": 120,
-        "category": "轻度污染",
+        "aqi": 64,
+        "category": "良",
         "primary_pollutant": "PM 2.5",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
@@ -815,16 +815,16 @@
       },
       "actual_air": {
         "city": "昆山",
-        "aqi": 120,
-        "category": "轻度污染",
+        "aqi": 64,
+        "category": "良",
         "primary_pollutant": "PM 2.5",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已查询到昆山今天（2026-12-25）的天气与空气质量数据，综合如下：\n\n**天气（和风天气）**\n- 白天天气：晴；夜间天气：晴\n- 气温：最低 -3℃ / 最高 8℃\n- 降水：0 mm（无降水）\n- 白天风向风力：西北风 1-3 级\n\n**空气质量（AQI 中国标准）**\n- AQI：120\n- 等级：轻度污染\n- 首要污染物：PM2.5\n\n**户外活动建议**\n今天晴朗无雨、风力小，但空气质量为轻度污染（AQI 120，PM2.5 为主），且气温偏低（最低 -3℃）。总体**可以进行一般户外活动，但不建议长时间或高强度户外运动**；儿童、老人及呼吸道敏感人群应减少户外停留，外出建议佩戴口罩并注意保暖。若安排跑步、骑行等剧烈运动，建议改期或改为室内进行。",
+      "parent_final_answer": "已查询昆山今天的天气和空气质量，结果如下：\n\n**天气（2026-12-28，来源：和风天气）**\n- 白天天气：晴；夜间天气：多云\n- 气温：最低 0°C / 最高 10°C\n- 降水：0 mm（无降水）\n- 白天风向风力：西南风 1-3 级\n\n**空气质量（来源：和风空气质量，AQI 中国标准）**\n- AQI：64\n- 等级：良\n- 首要污染物：PM2.5\n\n**综合建议**：今天昆山晴朗无雨、风力较小，空气质量为良，总体适合户外活动（如散步、骑行、慢跑）。但气温偏低（0~10°C），建议注意保暖，选择中午前后较暖时段出行；对 PM2.5 敏感的人群可适当缩短户外剧烈运动时间。",
       "error": null,
-      "elapsed_sec": 11.507
+      "elapsed_sec": 9.681
     },
     {
       "id": "AC08",
@@ -847,7 +847,8 @@
         "aqi": true,
         "air_category": true,
         "primary_pollutant_label": true,
-        "activity_advice": true
+        "activity_advice": true,
+        "primary_pollutant_value": true
       },
       "answer_missing": [],
       "parent_calls": [
@@ -896,49 +897,49 @@
       },
       "expected_weather": {
         "city": "义乌",
-        "date": "2026-12-25",
-        "day_condition": "阵雨",
-        "night_condition": "多云",
-        "temp_min_c": 0,
+        "date": "2026-12-28",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": 1,
         "temp_max_c": 11,
         "precip_mm": 0,
-        "wind_dir_day": "北风",
+        "wind_dir_day": "东北风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "义乌",
-        "date": "2026-12-25",
-        "day_condition": "阵雨",
-        "night_condition": "多云",
-        "temp_min_c": 0,
+        "date": "2026-12-28",
+        "day_condition": "晴",
+        "night_condition": "晴",
+        "temp_min_c": 1,
         "temp_max_c": 11,
         "precip_mm": 0,
-        "wind_dir_day": "北风",
+        "wind_dir_day": "东北风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "义乌",
-        "aqi": 50,
-        "category": "优",
-        "primary_pollutant": null,
+        "aqi": 54,
+        "category": "良",
+        "primary_pollutant": "PM 10",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
       "actual_air": {
         "city": "义乌",
-        "aqi": 50,
-        "category": "优",
-        "primary_pollutant": null,
+        "aqi": 54,
+        "category": "良",
+        "primary_pollutant": "PM 10",
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已完成两项查询，以下是义乌今天（2026-12-25）的综合情况：\n\n**🌤 天气（来源：和风天气 3 天预报）**\n- 白天天气：阵雨\n- 夜间天气：多云\n- 最低气温：0°C ／ 最高气温：11°C\n- 降水量：0 mm\n- 白天风向风力：北风 1-3 级\n\n**🍃 空气质量（来源：空气质量子 Agent，AQI 中国标准）**\n- AQI：50\n- 等级：优\n- 首要污染物：无\n\n**✅ 户外活动建议**\n空气质量为\"优\"，非常适合呼吸新鲜空气；但白天有阵雨（预报降水量为 0 mm，雨势预计不大），且气温偏低（0~11°C）。总体**可以进行户外活动**，建议：\n- 随身携带雨具，以防阵雨；\n- 注意保暖，尤其早晚接近 0°C；\n- 优先安排上午或雨间歇时段活动，风力较小（1-3 级）影响不大。",
+      "parent_final_answer": "已完成两项查询，综合结果如下：\n\n**义乌今日天气（2026-12-28）**\n- 白天天气：晴；夜间天气：晴\n- 气温：最低 1°C / 最高 11°C\n- 降水：0 mm（无降水）\n- 白天风向风力：东北风 1-3 级\n\n**义乌当前空气质量**\n- AQI：54\n- 等级：良\n- 首要污染物：PM10\n\n**户外活动建议：适合** ✅\n今天义乌全天晴、无降水、风力小，空气质量为良，适宜户外活动。但气温偏低（早晚仅 1°C 左右），建议注意保暖，尽量选择中午前后气温较高时段外出；对颗粒物敏感的人群可适当减少长时间剧烈运动。",
       "error": null,
-      "elapsed_sec": 9.911
+      "elapsed_sec": 10.689
     },
     {
       "id": "AC09",
@@ -1010,31 +1011,31 @@
       },
       "expected_weather": {
         "city": "晋江",
-        "date": "2026-12-25",
-        "day_condition": "小雨",
-        "night_condition": "阴",
+        "date": "2026-12-28",
+        "day_condition": "多云",
+        "night_condition": "小雨",
         "temp_min_c": 10,
-        "temp_max_c": 19,
-        "precip_mm": 2.8,
+        "temp_max_c": 14,
+        "precip_mm": 0,
         "wind_dir_day": "北风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "actual_weather": {
         "city": "晋江",
-        "date": "2026-12-25",
-        "day_condition": "小雨",
-        "night_condition": "阴",
+        "date": "2026-12-28",
+        "day_condition": "多云",
+        "night_condition": "小雨",
         "temp_min_c": 10,
-        "temp_max_c": 19,
-        "precip_mm": 2.8,
+        "temp_max_c": 14,
+        "precip_mm": 0,
         "wind_dir_day": "北风",
         "wind_scale_day": "1-3",
         "source": "QWeather /v7/weather/3d"
       },
       "expected_air": {
         "city": "晋江",
-        "aqi": 10,
+        "aqi": 44,
         "category": "优",
         "primary_pollutant": null,
         "index_code": "cn-mee",
@@ -1043,16 +1044,16 @@
       },
       "actual_air": {
         "city": "晋江",
-        "aqi": 10,
+        "aqi": 44,
         "category": "优",
         "primary_pollutant": null,
         "index_code": "cn-mee",
         "index_name": "AQI (CN)",
         "source": "QWeather /airquality/v1/current"
       },
-      "parent_final_answer": "已查询到晋江今天（2026-12-25）的天气和空气质量数据，综合如下：\n\n**🌤 天气（和风天气）**\n- 白天天气：小雨；夜间天气：阴\n- 气温：最低 10℃ / 最高 19℃\n- 降水量：2.8 mm\n- 白天风向风力：北风 1-3 级\n\n**🍃 空气质量（AQI 中国标准）**\n- AQI：10\n- 等级：优\n- 首要污染物：无\n\n**✅ 户外活动建议**\n空气质量非常好（AQI 仅 10，等级优），风力也小，但白天有小雨（降水约 2.8 mm），气温偏凉（10~19℃）。建议：\n- 不太适合长时间户外活动，尤其上午/白天有雨时段；\n- 如需外出，请携带雨具、注意路面湿滑，适当添衣保暖；\n- 可考虑将活动安排在雨停后或转为室内活动，夜间转阴后条件会好一些。",
+      "parent_final_answer": "已完成两项查询，晋江今天（2026-12-28）情况如下：\n\n**天气**（来源：和风天气 3 天预报）\n- 白天：多云；夜间：小雨\n- 气温：最低 10℃ / 最高 14℃\n- 降水量：0 mm\n- 白天风向风力：北风 1-3 级\n\n**空气质量**（来源：和风空气质量，CN AQI 标准）\n- AQI：44\n- 等级：优\n- 首要污染物：无\n\n**建议**：今天白天多云、无降水、风力小，空气质量优，适合户外活动（如散步、跑步、骑行）。气温偏凉（10-14℃），建议适当保暖；夜间转小雨，建议尽量安排在白天进行，晚间外出可备雨具。",
       "error": null,
-      "elapsed_sec": 11.353
+      "elapsed_sec": 11.196
     }
   ]
 }

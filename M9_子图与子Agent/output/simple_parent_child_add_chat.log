@@ -1,0 +1,10 @@
+== run M9 / simple_parent_child_add_chat.py (2026-12-28 10:09:04) ==
+你> 请计算 123 + 456。
+
+  [父 Agent 调工具] delegate_add(a=123, b=456) -> 委托子 Agent
+
+    [子 Agent 调工具] add(a=123, b=456) -> 579
+  [子 Agent 返回给父] 579
+
+助手（父 Agent 最终回答）> 123 + 456 = 579。
+== exit code 0 ==
