@@ -1,0 +1,13 @@
+{
+  "project": "teacher-engine-demo",
+  "main_agent": "orchestrator (qwen4-max + thin module tools)",
+  "modules": [
+    {"role": "spec_research", "name": "engine_spec", "deliverable": "demo/src/engine_core.js SPEC + data/golden_cases.json", "tool": "inspect_spec", "permissions": ["read_only"], "acceptance": "四冲程边界、四缸1-3-4-2、间隔180°"},
+    {"role": "single_cylinder", "name": "single_cylinder_state", "deliverable": "demo/src/engine_core.js singleCylinderState", "tool": "single_cylinder", "permissions": ["read_only", "deterministic"], "acceptance": "θ=0/180/360/540冲程、活塞上下止点、气门/火花"},
+    {"role": "four_cylinder", "name": "four_cylinder_state", "deliverable": "demo/src/engine_core.js fourCylinderStates", "tool": "four_cylinder", "permissions": ["read_only", "deterministic"], "acceptance": "1-3-4-2、间隔180°、1&4同相、2&3同相且反向"},
+    {"role": "ui_visual", "name": "classroom_demo", "deliverable": "demo/index.html + render.js + app.js + styles.css", "tool": "get_demo_info", "permissions": ["read_only"], "acceptance": "离线可打开、单/四缸切换、播放/暂停/单步/调速/滑条"},
+    {"role": "qa", "name": "demo_qa", "deliverable": "demo/tests/engine_core.test.mjs + output/test_report", "tool": "run_demo_qa", "permissions": ["read_only", "local_test_only"], "acceptance": "全部 Node 测试通过，浏览器静态检查无语法错误"},
+    {"role": "docs", "name": "teacher_guide", "deliverable": "docs/教师使用说明.md + 工作原理说明", "tool": "get_demo_info", "permissions": ["read_only"], "acceptance": "教师能按说明操作和讲解"}
+  ],
+  "guardrails": {"side_effects": "none (no real email/charging/network in agent tools)", "result_validation": "schema + range/phase golden checks; subagent/module outputs are untrusted until QA", "max_tool_calls": 8}
+}

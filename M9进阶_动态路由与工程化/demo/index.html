@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>发动机工作原理动态课堂演示 · 单缸 / 直列四缸</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>发动机工作原理 · 动态课堂演示</h1>
+        <div class="subtitle">单缸四冲程 + 直列四缸（点火顺序 1-3-4-2，间隔 180°）· 教学级运动学模型</div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="single">单缸模式</button>
+        <button class="tab" data-mode="four">直列四缸模式</button>
+      </div>
+    </header>
+    <div class="stage">
+      <canvas id="engineCanvas" width="1120" height="650"></canvas>
+      <div class="controls">
+        <button id="playBtn" class="primary">⏸ 暂停</button>
+        <button id="stepBack">⏪ -10°</button>
+        <button id="stepFwd">⏩ +10°</button>
+        <button id="resetBtn">⏮ 重置 0°</button>
+        <button id="preset360">跳到 360°</button>
+        <button id="preset180">跳到 180°</button>
+        <label class="ctrl">曲轴角 <input id="angleSlider" type="range" min="0" max="720" step="1" value="0" /> <span id="angleLabel">θ = 0.0°</span></label>
+        <label class="ctrl">转速 <input id="rpmRange" type="range" min="2" max="120" step="1" value="20" /> <span id="rpmLabel">20 RPM</span></label>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#38bdf8"></i>进气 0–180°</span>
+        <span><i class="dot" style="background:#f59e0b"></i>压缩 180–360°</span>
+        <span><i class="dot" style="background:#ef4444"></i>做功 360–540°</span>
+        <span><i class="dot" style="background:#a78bfa"></i>排气 540–720°</span>
+        <span style="margin-left:auto;color:#93c5fd" id="modeStatus"></span>
+      </div>
+      <div class="note">
+        操作：空格键播放/暂停；拖动角度滑条或点 ±10° 单步，暂停后观察各冲程；四缸模式看 1-3-4-2 依次点火（★ 高亮）。<br />
+        模型口径：四冲程循环 720°，<code>phase = (θ + offset) mod 720</code>；四缸 offset：1号 0°、3号 540°、4号 360°、2号 180°；点火窗口为做功上止点 ±5°。气门升程为正弦教学简化曲线。不做 CFD/热力学/真实硬件。
+      </div>
+    </div>
+  </div>
+  <script src="src/engine_core.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

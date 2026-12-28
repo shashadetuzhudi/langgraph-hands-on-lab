@@ -1,0 +1,9 @@
+== run M9进阶 / classroom_engine_agent.py (2026-12-28 13:47:58) ==
+RC01 expected=['inspect_spec'] used=['inspect_spec'] route_ok=True 5.295s
+RC02 expected=['single_cylinder'] used=['single_cylinder'] route_ok=True 4.597s
+RC03 expected=['four_cylinder'] used=['four_cylinder'] route_ok=True 5.763s
+RC04 expected=['run_demo_qa'] used=['run_demo_qa'] route_ok=True 3.406s
+RC05 expected=['get_demo_info'] used=['get_demo_info'] route_ok=True 3.641s
+summary: {"total": 5, "route_ok": 5, "failed_ids": [], "results_with_ok_false": []}
+trace: agent_trace.jsonl | eval: eval_report.json
+== exit code 0 ==

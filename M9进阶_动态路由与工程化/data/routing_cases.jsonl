@@ -1,0 +1,5 @@
+{"id":"RC01","prompt":"请只查询发动机相位规范，说明单缸四冲程边界以及四缸点火顺序和相位偏移，不要计算具体角度状态。","expected_tools":["inspect_spec"]}
+{"id":"RC02","prompt":"请调用单缸模块，计算曲轴角 360° 时单缸的冲程、气门、火花和活塞位置。","expected_tools":["single_cylinder"]}
+{"id":"RC03","prompt":"请调用四缸模块，计算曲轴角 540° 时四个气缸各自的状态和点火顺序。","expected_tools":["four_cylinder"]}
+{"id":"RC04","prompt":"请调用 QA 工具检查课堂演示的测试是否全部通过。","expected_tools":["run_demo_qa"]}
+{"id":"RC05","prompt":"请获取课堂演示的使用方式和文件入口，告诉我老师怎么打开使用。","expected_tools":["get_demo_info"]}

@@ -153,6 +153,15 @@
 - 阶段2真实父子：`src/build_air_quality_dataset.py`、`src/real_parent_child_agent.py`、`src/analyze_parent_child_logs.py`；数据 `data/air_quality_cases.jsonl`、`data/air_quality_expected.jsonl`（9条三档各3）；实际日志 `output/parent_child_actual.jsonl`、报告 `output/parent_child_eval_report.json`（passed=9/9）
 - 手动 add 父子教具：`src/simple_parent_child_add_chat.py`（极简：父 `delegate_add` → 子 `add`）；`src/guarded_parent_child_add_chat.py`（权限缩小+SharedBudget(3)+子 JSON 解析/白名单/自洽校验+错误 fallback，手动 `/模拟失败` `/reset` `/exit`）；`src/simple_add_chat.py` 仅单 Agent 对照（非父子）
 
+### M9 进阶：动态路由与工程化（发动机课堂演示 + 模块编排 Agent）
+
+- [M9进阶_动态路由与工程化/README.md](M9进阶_动态路由与工程化/README.md)
+- **课堂演示成品**：[demo/index.html](M9进阶_动态路由与工程化/demo/index.html)（Chrome/Edge 双击离线打开）：单缸 + 直列四缸四冲程运动学动态演示；点火顺序 1-3-4-2、间隔 180°、曲轴/活塞/气门/火花；播放/暂停/±10°单步/角度滑条0-720/转速2-120RPM/单四缸切换；无 CDN/无构建
+- 核心纯函数：[demo/src/engine_core.js](M9进阶_动态路由与工程化/demo/src/engine_core.js)；Canvas 渲染/交互：[render.js](M9进阶_动态路由与工程化/demo/src/render.js)、[app.js](M9进阶_动态路由与工程化/demo/src/app.js)；Node 测试：[engine_core.test.mjs](M9进阶_动态路由与工程化/demo/tests/engine_core.test.mjs)（6/6 PASS）
+- **模块编排 Agent**：[src/classroom_engine_agent.py](M9进阶_动态路由与工程化/src/classroom_engine_agent.py) 真实 `qwen4-max` 按需路由；[src/module_tools.py](M9进阶_动态路由与工程化/src/module_tools.py) 5 个薄模块工具（`inspect_spec`/`single_cylinder`/`four_cylinder`/`run_demo_qa`/`get_demo_info`，内部直接调成品核心/测试/文件信息，只返回结果）；路由实测 5/5
+- 数据/契约：[data/module_registry.json](M9进阶_动态路由与工程化/data/module_registry.json)、[data/golden_cases.json](M9进阶_动态路由与工程化/data/golden_cases.json)、[data/routing_cases.jsonl](M9进阶_动态路由与工程化/data/routing_cases.jsonl)
+- 文档：[docs/工作流程与模块拆解.md](M9进阶_动态路由与工程化/docs/工作流程与模块拆解.md)、[docs/验收标准与测试报告.md](M9进阶_动态路由与工程化/docs/验收标准与测试报告.md)、[docs/教师使用说明.md](M9进阶_动态路由与工程化/docs/教师使用说明.md)
+
 ### 公共资源
 
 - [LangGraph学习路径.md](LangGraph学习路径.md)：分阶段学习路线图
@@ -225,6 +234,9 @@ cmd /c "run.cmd M9 simple_parent_child_add_chat.py --demo"      # 极简真实�
 cmd /c "run.cmd M9 guarded_parent_child_add_chat.py"            # 带护栏真实父子 add（手动 /模拟失败 /reset /exit）
 cmd /c "run.cmd M9 real_parent_child_agent.py"            # 真实父子 qwen4-max + 和风天气/空气质量 9条
 cmd /c "run.cmd M9 analyze_parent_child_logs.py"          # 对比报告
+node "M9进阶_动态路由与工程化\demo\tests\engine_core.test.mjs"   # 发动机核心 Node 测试 6/6
+cmd /c "run.cmd M9进阶 classroom_engine_agent.py --demo"           # 真实 qwen4-max 模块路由 5/5
+cmd /c "run.cmd M9进阶 classroom_engine_agent.py"                  # 手动与课堂演示编排 Agent 对话
 ```
 
 > `run.cmd` 只是用 `-ExecutionPolicy Bypass` 调 `run.ps1`，在 Windows PowerShell 5.1 下也能直接运行；也可手动 `\.venv\Scripts\python.exe M2_模型与工具\src\weather_agent_graph.py`。

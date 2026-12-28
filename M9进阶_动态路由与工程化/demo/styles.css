@@ -1,0 +1,26 @@
+:root {
+  --bg: #07111f; --panel: #0f1b2d; --panel2: #13233a; --text: #e5eefb; --muted: #8fa5c0;
+  --intake: #38bdf8; --compression: #f59e0b; --power: #ef4444; --exhaust: #a78bfa; --border: #20334d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; background: radial-gradient(circle at 20% 0%, #11243d 0, var(--bg) 55%); color: var(--text); min-height: 100vh; }
+.app { max-width: 1280px; margin: 0 auto; padding: 18px 18px 28px; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: .5px; }
+.subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.tabs { display: flex; gap: 8px; background: #0a1728; padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 7px; cursor: pointer; font-size: 14px; }
+.tab.active { background: #1d4ed8; color: white; font-weight: 600; }
+.stage { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+canvas { width: 100%; height: auto; display: block; background: #081426; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 12px 14px; background: var(--panel2); border-top: 1px solid var(--border); }
+button { border: 1px solid #2b4668; background: #152a45; color: var(--text); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+button:hover { background: #1d3a5e; }
+button.primary { background: #2563eb; border-color: #3b82f6; font-weight: 600; }
+label.ctrl { display: flex; align-items: center; gap: 6px; color: #c9d9ed; font-size: 13px; }
+input[type=range] { accent-color: #38bdf8; }
+input[type=number] { width: 64px; background: #0b1a2c; color: var(--text); border: 1px solid #2b4668; border-radius: 6px; padding: 4px 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 16px 2px; color: var(--muted); font-size: 13px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.note { color: var(--muted); font-size: 12px; line-height: 1.7; padding: 10px 16px 14px; }
+code { background: #0a1728; border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; color: #bfe3ff; }
