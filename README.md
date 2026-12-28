@@ -156,6 +156,7 @@
 
 ### M9 进阶：动态路由与工程化（发动机课堂演示 + 模块编排 Agent）
 
+- [M9进阶_动态路由与工程化/实验背景.md](M9进阶_动态路由与工程化/实验背景.md)：为什么从固定父子委派走向动态路由/工程化、发动机课堂演示任务与模块工具模拟的真实生产含义
 - [M9进阶_动态路由与工程化/README.md](M9进阶_动态路由与工程化/README.md)
 - **课堂演示成品**：[demo/index.html](M9进阶_动态路由与工程化/demo/index.html)（Chrome/Edge 双击离线打开）：单缸 + 直列四缸四冲程运动学动态演示；点火顺序 1-3-4-2、间隔 180°、曲轴/活塞/气门/火花；播放/暂停/±10°单步/角度滑条0-720/转速2-120RPM/单四缸切换；无 CDN/无构建
 - 核心纯函数：[demo/src/engine_core.js](M9进阶_动态路由与工程化/demo/src/engine_core.js)；Canvas 渲染/交互：[render.js](M9进阶_动态路由与工程化/demo/src/render.js)、[app.js](M9进阶_动态路由与工程化/demo/src/app.js)；Node 测试：[engine_core.test.mjs](M9进阶_动态路由与工程化/demo/tests/engine_core.test.mjs)（6/6 PASS）
