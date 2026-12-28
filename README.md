@@ -143,6 +143,7 @@
 
 ### M9 子图与子 Agent
 
+- [实验背景.md](M9_子图与子Agent/实验背景.md)：为什么要做子图/子 Agent 模拟、离线假空气数据对应真实生产的什么、先离线后真实的实验设计理由
 - [笔记.md](M9_子图与子Agent/笔记.md)：阶段1离线子图节点/checkpointer/工具包装/委派护栏 + 阶段2真实父子 Agent 9条
 - [技术总结_M9.md](M9_子图与子Agent/技术总结_M9.md)：章节体系化总结
 - [技术重点_子图与权限.md](M9_子图与子Agent/技术重点_子图与权限.md)：State 边界、checkpoint namespace、权限/预算/不可信结果/Store 隔离
